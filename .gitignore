@@ -39,3 +39,8 @@ venv/
 .vscode/
 .DS_Store
 *.log
+
+# Python test and coverage output
+.coverage
+.coverage.*
+htmlcov/
