@@ -6,7 +6,7 @@ so the wording can change without touching the rules that detect the problems.
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from recon.model import Exposure, Finding
 
@@ -210,5 +210,11 @@ def new_finding(
 
 
 def when(moment: datetime) -> str:
-    """'2026-03-23 09:03 UTC'. Every time shown to the finance team is UTC."""
-    return moment.astimezone(UTC).strftime("%Y-%m-%d %H:%M UTC")
+    """'23 Mar 2026 09:03 UTC'. Every time shown to the finance team is UTC."""
+    utc = moment.astimezone(UTC)
+    return f"{utc.day} {utc:%b %Y %H:%M} UTC"
+
+
+def day(d: date) -> str:
+    """'30 Mar 2026': unambiguous, unlike 30/03 vs 03/30."""
+    return f"{d.day} {d:%b %Y}"

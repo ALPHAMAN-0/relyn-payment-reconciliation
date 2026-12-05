@@ -141,7 +141,7 @@ def _refund_gap(bank_amount=9675, refund_day="2026-03-24 09:00", other_orders=()
     ORD-2's charge makes up the 24 March payout of 196.75; the bank received less."""
     orders = [
         order("ORD-1", status="refunded", refunded=10000, updated=refund_day),
-        order("ORD-2", payment_ref="pi_2", created="2026-03-24 09:00"),
+        order("ORD-2", amount=20000, payment_ref="pi_2", created="2026-03-24 09:00"),
         *other_orders,
     ]
     ledger = build_ledger(
