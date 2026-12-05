@@ -11,10 +11,10 @@ from collections.abc import Iterable
 from datetime import date
 from typing import Any
 
-from recon.config import FeeRule, Settings
-from recon.findings import CATEGORIES, RECORDS_ONLY, SEVERITIES, TYPES, day
+from recon.config import Settings
+from recon.findings import CATEGORIES, RECORDS_ONLY, SEVERITIES, TYPES, count, day
 from recon.model import Finding
-from recon.money import fmt, number, to_major
+from recon.money import fee_terms, fmt, number, to_major
 from recon.payouts import PayoutMatch
 from recon.reconcile import Report
 
@@ -168,7 +168,7 @@ def _short_version(r: Report, s: Settings) -> list[str]:
         out.append("- **Nothing to fix.** Every order, payment and payout reconciles.")
     else:
         line = (
-            f"- **{_count(len(r.findings), 'discrepancy', 'discrepancies')}** to deal with, "
+            f"- **{count(len(r.findings), 'discrepancy', 'discrepancies')}** to deal with, "
             f"in {_and(affected)}."
         )
         if clean:
@@ -253,7 +253,7 @@ def _do_first(r: Report, s: Settings) -> list[str]:
         out.append("Nothing is urgent. Work through the items below in order.")
         return out
     out += [
-        f"The {len(urgent)} high-priority items, most urgent first. The evidence for each is "
+        f"{count(len(urgent), 'high-priority item')}, most urgent first. The evidence for each is "
         'under "Every discrepancy".',
         "",
         "| # | Item | Amount | First step |",
@@ -265,7 +265,7 @@ def _do_first(r: Report, s: Settings) -> list[str]:
         out.append(f"| {i} | {item} | {fmt(f.amount, f.currency, s)} | {spec.todo} |")
     rest = len(r.findings) - len(urgent)
     if rest:
-        out += ["", f"Then work through the other {_count(rest, 'item')} below, in order."]
+        out += ["", f"Then work through the other {count(rest, 'item')} below, in order."]
     return out
 
 
@@ -328,7 +328,7 @@ def _every_discrepancy(r: Report, s: Settings) -> list[str]:
             "",
             f"### {n}. {spec.title}",
             "",
-            f"Priority: {spec.severity}. {_count(len(items), 'item')}, {total}.",
+            f"Priority: {spec.severity}. {count(len(items), 'item')}, {total}.",
             "",
             f"**What to do:** {spec.action}",
         ]
@@ -352,35 +352,30 @@ def _checked_and_fine(r: Report, s: Settings) -> list[str]:
     ]
     if n := c["retried_payments"]:
         out.append(
-            f"- **Retried payments.** {_count(n, 'order')} had a declined card followed by a "
+            f"- **Retried payments.** {count(n, 'order')} had a declined card followed by a "
             "successful retry. Each customer was charged once."
         )
     if n := c["cleaned_order_ids"]:
         out.append(
-            f"- **Order numbers written differently.** {_count(n, 'processor notification')} "
-            "give the order number in lower case or with a trailing space. They still match "
-            "their orders."
+            f"- **Order numbers written differently.** In {count(n, 'processor notification')}, "
+            "the order number is in lower case or has a trailing space. Each still matches its "
+            "order."
         )
     if n := c["late_evening_payments"]:
         out.append(
-            f"- **Payments just before midnight UTC.** {_count(n, 'payment')} were made between "
+            f"- **Payments just before midnight UTC.** {count(n, 'payment')} happened between "
             "23:00 and midnight UTC, which is already the next day in Dublin. The processor "
-            "counts them in that UTC day's payout, and so does this report."
+            "counts each one in that UTC day's payout, and so does this report."
         )
     half, agree = c["half_cent_fees"]
     if half:
         line = (
-            f"- **Fees of exactly half a cent.** For {_count(half, 'payment')} the contracted "
+            f"- **Fees of exactly half a cent.** For {count(half, 'payment')} the contracted "
             "fee comes to exactly half a cent. The processor rounds these up, and so does this "
-            "report: "
+            f"report: the processor's fee matches in {agree} of {half}."
         )
-        if agree == half:
-            line += "all of them agree to the cent."
-        else:
-            line += (
-                f"{agree} agree to the cent, and the other {half - agree} are among the fee "
-                "differences listed above."
-            )
+        if agree < half:
+            line += " The others are listed above as fee differences."
         out.append(line)
     for cur, amount, days in c["same_amount_payouts"]:
         out.append(
@@ -390,19 +385,19 @@ def _checked_and_fine(r: Report, s: Settings) -> list[str]:
         )
     if n := c["multi_part_refunds"]:
         out.append(
-            f"- **Refunds in several parts.** {_count(n, 'order')} were refunded in more than "
-            "one part. Every part counts, and together they match the refund in the books."
+            f"- **Refunds in several parts.** {count(n, 'order')} received a refund in more "
+            "than one part. Every part counts, and together they match the refund in the books."
         )
     if n := c["weekend_payouts"]:
         out.append(
             f"- **Weekend payouts.** Payouts reach the bank {s.payout_lag_days} calendar days "
-            f"after the activity, weekends included. {_count(n, 'payout')} landed on a "
+            f"after the activity, weekends included. {count(n, 'payout')} landed on a "
             "Saturday or Sunday and matched."
         )
     if unpaid := c["unpaid_orders"]:
-        counts = _and([f"{n} {status}" for status, n in unpaid.items()])
+        counts = _and([count(n, f"{status} order") for status, n in unpaid.items()])
         out.append(
-            f"- **Orders that took no money.** {counts} orders have no payment, as expected."
+            f"- **Orders that took no money.** No payment was taken for {counts}, as expected."
         )
     for cur, per_category in r.exposure.items():
         if not per_category:
@@ -413,7 +408,7 @@ def _checked_and_fine(r: Report, s: Settings) -> list[str]:
 
 
 def _method(s: Settings) -> list[str]:
-    fees = _and([_fee_terms(cur, rule) for cur, rule in s.fees.items()])
+    fees = _and([f"{fee_terms(rule, cur)} in {cur}" for cur, rule in s.fees.items()])
     return [
         "## How this was checked",
         "",
@@ -479,11 +474,6 @@ def _result(m: PayoutMatch, by_id: dict[str, Finding], s: Settings) -> str:
 # --- small helpers ---------------------------------------------------------------------------
 
 
-def _fee_terms(currency: str, rule: FeeRule) -> str:
-    """'EUR 1.5% + 0.25', or 'JPY 3.6%' when there is no fixed part."""
-    return f"{currency} {rule.percent}%" + (f" + {rule.fixed}" if rule.fixed else "")
-
-
 def _per_currency(amounts: Iterable[tuple[str, int]], s: Settings) -> list[str]:
     totals: dict[str, int] = {}
     for cur, amount in amounts:
@@ -496,10 +486,6 @@ def _and(items: list[str]) -> str:
     if len(items) < 2:
         return "".join(items)
     return f"{', '.join(items[:-1])} and {items[-1]}"
-
-
-def _count(n: int, one: str, many: str | None = None) -> str:
-    return f"{n} {one if n == 1 else (many or one + 's')}"
 
 
 def _lower_first(text: str) -> str:

@@ -265,3 +265,13 @@ def when(moment: datetime) -> str:
     """'23 Mar 2026 09:03 UTC'. Every time shown to the finance team is UTC."""
     utc = moment.astimezone(UTC)
     return f"{day(utc.date())} {utc:%H:%M} UTC"
+
+
+def count(n: int, one: str, many: str | None = None) -> str:
+    """count(1, 'order') -> '1 order', count(7, 'order') -> '7 orders'."""
+    return f"{n} {one if n == 1 else (many or one + 's')}"
+
+
+def as_words(status: str) -> str:
+    """'partially_refunded' -> 'partially refunded'."""
+    return status.replace("_", " ")

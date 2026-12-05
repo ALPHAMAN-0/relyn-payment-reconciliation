@@ -6,12 +6,13 @@ rule, edit or append to ORDER_CHECKS.
 
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping
+from decimal import Decimal
 
-from recon.config import Settings
-from recon.findings import new_finding, when
+from recon.config import FeeRule, Settings
+from recon.findings import as_words, new_finding, when
 from recon.ledger import Ledger, OrderActivity, Unmatched, link
 from recon.model import Charge, Exposure, Finding, Order, Refund
-from recon.money import contract_fee, fmt
+from recon.money import contract_fee, exponent, fee_terms, fmt
 
 UNPAID_STATUSES = ("pending", "failed", "cancelled")
 PAID_STATUSES = ("paid", "partially_refunded", "refunded")
@@ -27,7 +28,7 @@ def check_status(a: OrderActivity, s: Settings) -> list[Finding]:
         if kept <= 0:
             return []  # charged, then refunded in full: nothing left to fix
         evidence = [
-            f"The order is '{o.status}' (last updated {when(o.updated_at)}).",
+            f"The order is '{as_words(o.status)}' (last updated {when(o.updated_at)}).",
             *(_charge_line(c, s) for c in paid),
             "The processor shows no refund." if not a.refunds else _refunded_line(a.refunds, s),
         ]
@@ -51,7 +52,7 @@ def check_status(a: OrderActivity, s: Settings) -> list[Finding]:
             ]
         else:
             evidence = [f"No payment event was received for payment reference {o.payment_ref}."]
-        evidence.append(f"The order was marked '{o.status}' at {when(o.updated_at)}.")
+        evidence.append(f"The order was marked '{as_words(o.status)}' at {when(o.updated_at)}.")
         return [
             new_finding(
                 "paid_without_payment",
@@ -153,7 +154,7 @@ def check_refunds(a: OrderActivity, s: Settings) -> list[Finding]:
     if at_processor == o.refunded:
         return []
     books = (
-        f"The books show '{o.status}' with {fmt(o.refunded, o.currency, s)} refunded "
+        f"The books show '{as_words(o.status)}' with {fmt(o.refunded, o.currency, s)} refunded "
         f"(last updated {when(o.updated_at)})."
     )
     charge_ids = [c.charge_id for c in a.charges] + [r.charge_id for r in a.refunds]
@@ -243,7 +244,7 @@ def check_disputes(a: OrderActivity, s: Settings) -> list[Finding]:
             f"The processor took back {fmt(d.amount, d.currency, s)} plus a "
             f"{fmt(d.fee, d.currency, s)} dispute fee.",
         ]
-    evidence.append(f"The order still says '{o.status}' in the books.")
+    evidence.append(f"The order still says '{as_words(o.status)}' in the books.")
     return [
         new_finding(
             "dispute_opened",
@@ -280,9 +281,16 @@ def check_fees(charges: Iterable[Charge], owner: Mapping[str, str], s: Settings)
         oid = owner.get(c.charge_id)
         evidence = [
             _charge_line(c, s),
-            f"Fee taken: {fmt(c.fee, c.currency, s)}. The contract ({rule.percent}% + "
-            f"{c.currency} {rule.fixed}) gives {fmt(expected, c.currency, s)}.",
+            f"Fee taken: {fmt(c.fee, c.currency, s)}. The contract "
+            f"({fee_terms(rule, c.currency)}) gives {fmt(expected, c.currency, s)}.",
         ]
+        if c.amount:
+            fixed = rule.fixed.scaleb(exponent(c.currency, s))
+            applied = ((c.fee - fixed) * 100 / c.amount).quantize(Decimal("0.1"))
+            evidence.append(
+                "The fee taken works out at about "
+                f"{fee_terms(FeeRule(applied, rule.fixed), c.currency)}."
+            )
         found.append(
             new_finding(
                 "fee_above_contract" if c.fee > expected else "fee_below_contract",

@@ -11,7 +11,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 
 from recon.config import Settings
-from recon.findings import day, new_finding
+from recon.findings import count, day, new_finding
 from recon.ledger import Ledger
 from recon.model import BankLine, Exposure, Finding, Order
 from recon.money import fmt
@@ -246,8 +246,9 @@ def payout_findings(matches: Iterable[PayoutMatch], s: Settings) -> list[Finding
                 )
         for ref in dict.fromkeys(m.duplicate_references):
             copies = 1 + m.duplicate_references.count(ref)
+            times = "twice" if copies == 2 else f"{copies} times"
             evidence = [
-                f"Reference {ref} for {fmt(m.bank_amount or 0, cur, s)} appears {copies} times "
+                f"Reference {ref} for {fmt(m.bank_amount or 0, cur, s)} appears {times} "
                 f"on the statement for {day(m.value_date)}."
             ]
             if m.status == "matched":
@@ -355,13 +356,16 @@ def _expected_line(m: PayoutMatch, s: Settings) -> str:
     if p is None:
         return ""
     parts = [
-        f"{len(p.charges)} charge(s) {fmt(p.gross, cur, s)}",
-        f"minus fees {fmt(p.fees, cur, s)}",
+        f"{count(len(p.charges), 'charge')} for {fmt(p.gross, cur, s)}",
+        f"minus {fmt(p.fees, cur, s)} in fees",
     ]
     if p.refunds:
-        parts.append(f"minus {len(p.refunds)} refund(s) {fmt(p.refunded, cur, s)}")
+        parts.append(f"minus {count(len(p.refunds), 'refund')} for {fmt(p.refunded, cur, s)}")
     if p.disputes:
-        parts.append(f"minus {len(p.disputes)} dispute(s) with fees {fmt(p.disputed, cur, s)}")
+        parts.append(
+            f"minus {count(len(p.disputes), 'dispute')} for {fmt(p.disputed, cur, s)} "
+            "including dispute fees"
+        )
     return (
         f"Expected {fmt(p.amount, cur, s)} on {day(p.value_date)} for {cur} activity on "
         f"{day(p.activity_date)} (UTC): {', '.join(parts)}."

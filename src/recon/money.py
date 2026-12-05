@@ -5,7 +5,7 @@ Decimal is used only at the edges: parsing text, applying a percentage, formatti
 
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
-from recon.config import Settings
+from recon.config import FeeRule, Settings
 
 
 def exponent(currency: str, s: Settings) -> int:
@@ -57,6 +57,11 @@ def exact_fee(amount: int, currency: str, s: Settings) -> Decimal:
     except KeyError:
         raise ValueError(f"no fee contract for currency: {currency!r}") from None
     return Decimal(amount) * rule.percent / 100 + rule.fixed.scaleb(exponent(currency, s))
+
+
+def fee_terms(rule: FeeRule, currency: str) -> str:
+    """'1.5% + EUR 0.25', or '3.6%' when there is no fixed part."""
+    return f"{rule.percent}% + {currency} {rule.fixed}" if rule.fixed else f"{rule.percent}%"
 
 
 def contract_fee(amount: int, currency: str, s: Settings) -> int:
