@@ -1,0 +1,3291 @@
+{
+  "checked_and_fine": {
+    "cleaned_order_ids": 5,
+    "half_cent_fees": {
+      "charges": 243,
+      "processor_fee_agrees": 241
+    },
+    "late_evening_payments": 8,
+    "multi_part_refunds": 1,
+    "retried_payments": 7,
+    "same_amount_payouts": [
+      {
+        "activity_dates": [
+          "2026-03-24",
+          "2026-03-29"
+        ],
+        "amount": "241.48",
+        "amount_minor": 24148,
+        "currency": "USD"
+      }
+    ],
+    "unpaid_orders": {
+      "cancelled": 8,
+      "failed": 24,
+      "pending": 11
+    },
+    "weekend_payouts": 14
+  },
+  "discrepancies": [
+    {
+      "amount": "364.00",
+      "amount_minor": 36400,
+      "currency": "EUR",
+      "evidence": [
+        "Dispute dp_Hqk9peWbXVq0cvNHET5BU3Ye on charge ch_SQhrrzq0DkW151283bmm9rTh opened 3 Apr 2026 09:41 UTC: reason 'fraudulent', status 'needs_response'.",
+        "The processor took back EUR 349.00 plus a EUR 15.00 dispute fee.",
+        "The order still says 'paid' in the books."
+      ],
+      "exposure": [
+        {
+          "amount": "364.00",
+          "amount_minor": 36400,
+          "category": "under_dispute",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Send evidence to the processor before the dispute deadline",
+      "id": "dispute_opened:ORD-100241",
+      "ids": [
+        "ORD-100241",
+        "pi_VGAFuaTCTHsqcbmqmBBt00tE",
+        "dp_Hqk9peWbXVq0cvNHET5BU3Ye",
+        "ch_SQhrrzq0DkW151283bmm9rTh"
+      ],
+      "label": "Order ORD-100241",
+      "order_id": "ORD-100241",
+      "recommended_action": "Send evidence to the processor before the response deadline. The amount and the dispute fee have already been taken; mark the order as disputed.",
+      "related": [],
+      "severity": "high",
+      "title": "Customer disputed a payment (chargeback)",
+      "type": "dispute_opened"
+    },
+    {
+      "amount": "685.60",
+      "amount_minor": 68560,
+      "currency": "USD",
+      "evidence": [
+        "Expected USD 685.60 on 4 Apr 2026 for USD activity on 2 Apr 2026 (UTC): 3 charges for USD 707.00, minus USD 21.40 in fees.",
+        "The bank statement has no USD line dated 4 Apr 2026."
+      ],
+      "exposure": [
+        {
+          "amount": "685.60",
+          "amount_minor": 68560,
+          "category": "payout_not_received",
+          "currency": "USD"
+        }
+      ],
+      "first_step": "Ask the processor where this payout went",
+      "id": "payout_missing:USD:2026-04-02",
+      "ids": [
+        "ch_gtoKUUud02V576VjRT15oBgw",
+        "ch_2G58K4Fb9liokU529dx0zajw",
+        "ch_4KP4pAXlE24EJDnBmaoallal"
+      ],
+      "label": "USD payout for 2 Apr 2026",
+      "order_id": null,
+      "recommended_action": "Ask the processor for this payout's status and trace number: it may have failed, been held, or gone to another account.",
+      "related": [],
+      "severity": "high",
+      "title": "Expected payout never reached the bank",
+      "type": "payout_missing"
+    },
+    {
+      "amount": "59.50",
+      "amount_minor": 5950,
+      "currency": "EUR",
+      "evidence": [
+        "The order expects one payment of EUR 59.50; the processor took 2.",
+        "Charge ch_8SLJQvXJ3qp4RDki715KWx7J for EUR 59.50 succeeded at 2 Apr 2026 13:47 UTC. Payment intent pi_ztcCnuPx08cLuP1eNjGYK6nz.",
+        "Charge ch_MVYpR2AG17L6Jpnb37b0zBHV for EUR 59.50 succeeded at 2 Apr 2026 13:48 UTC. Payment intent pi_Wpn7Jpjc4S91ETTGrRJw7oMe.",
+        "The order's own payment reference is pi_ztcCnuPx08cLuP1eNjGYK6nz, so the extra charge is ch_MVYpR2AG17L6Jpnb37b0zBHV."
+      ],
+      "exposure": [
+        {
+          "amount": "59.50",
+          "amount_minor": 5950,
+          "category": "owed_to_customer",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Refund the extra charge",
+      "id": "duplicate_charge:ORD-100309",
+      "ids": [
+        "ORD-100309",
+        "pi_ztcCnuPx08cLuP1eNjGYK6nz",
+        "ch_MVYpR2AG17L6Jpnb37b0zBHV",
+        "pi_Wpn7Jpjc4S91ETTGrRJw7oMe"
+      ],
+      "label": "Order ORD-100309",
+      "order_id": "ORD-100309",
+      "recommended_action": "Refund the extra charge. Ask engineering to block double payment at checkout.",
+      "related": [],
+      "severity": "high",
+      "title": "Customer charged twice for one order",
+      "type": "duplicate_charge"
+    },
+    {
+      "amount": "59.50",
+      "amount_minor": 5950,
+      "currency": "GBP",
+      "evidence": [
+        "The order is 'cancelled' (last updated 23 Mar 2026 09:19 UTC).",
+        "Charge ch_G0aetpUgU0DYsdXxsFdxX4ZN for GBP 59.50 succeeded at 23 Mar 2026 09:03 UTC.",
+        "The processor shows no refund."
+      ],
+      "exposure": [
+        {
+          "amount": "59.50",
+          "amount_minor": 5950,
+          "category": "owed_to_customer",
+          "currency": "GBP"
+        }
+      ],
+      "first_step": "Refund the customer, or reinstate the order",
+      "id": "payment_on_cancelled_order:ORD-100008",
+      "ids": [
+        "ORD-100008",
+        "pi_pzu8iJuF5pRs57l06ZRwYhWf",
+        "ch_G0aetpUgU0DYsdXxsFdxX4ZN"
+      ],
+      "label": "Order ORD-100008",
+      "order_id": "ORD-100008",
+      "recommended_action": "Refund the customer, unless the booking was delivered after all, in which case reinstate the order. Ask engineering why cancelling did not refund the payment.",
+      "related": [],
+      "severity": "high",
+      "title": "Customer charged for a cancelled order",
+      "type": "payment_on_cancelled_order"
+    },
+    {
+      "amount": "45.00",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "evidence": [
+        "The order is for USD 249.00.",
+        "Charge ch_28x2rNN5ReWg3Mw0GeByBaZG for USD 294.00 succeeded at 27 Mar 2026 06:30 UTC.",
+        "The customer was overcharged by USD 45.00."
+      ],
+      "exposure": [
+        {
+          "amount": "45.00",
+          "amount_minor": 4500,
+          "category": "owed_to_customer",
+          "currency": "USD"
+        }
+      ],
+      "first_step": "Refund (or collect) the difference",
+      "id": "amount_mismatch:ORD-100124",
+      "ids": [
+        "ORD-100124",
+        "pi_y87aUiJ0iDcCRK198nSmGLER",
+        "ch_28x2rNN5ReWg3Mw0GeByBaZG"
+      ],
+      "label": "Order ORD-100124",
+      "order_id": "ORD-100124",
+      "recommended_action": "Refund the difference (or collect it, if the customer paid too little) and correct the order. Ask engineering how the charge amount was calculated.",
+      "related": [],
+      "severity": "high",
+      "title": "Customer charged a different amount from the order total",
+      "type": "amount_mismatch"
+    },
+    {
+      "amount": "79.00",
+      "amount_minor": 7900,
+      "currency": "GBP",
+      "evidence": [
+        "The only payment attempt, charge ch_NVHSkQ61aaXcJlSe3kEj1Dfc, failed at 30 Mar 2026 18:42 UTC (card_declined).",
+        "The order was marked 'paid' at 30 Mar 2026 18:42 UTC.",
+        "The GBP payout for 30 Mar 2026 matches the bank to the cent (TRF1080737748) without this order, so no money arrived for it."
+      ],
+      "exposure": [
+        {
+          "amount": "79.00",
+          "amount_minor": 7900,
+          "category": "not_collected",
+          "currency": "GBP"
+        }
+      ],
+      "first_step": "Stop counting it as revenue and ask the customer to pay",
+      "id": "paid_without_payment:ORD-100242",
+      "ids": [
+        "ORD-100242",
+        "pi_yfSsDkJljHxpmSy2pi4AnXoH",
+        "ch_NVHSkQ61aaXcJlSe3kEj1Dfc"
+      ],
+      "label": "Order ORD-100242",
+      "order_id": "ORD-100242",
+      "recommended_action": "Do not count this as revenue. Ask the customer to pay or cancel the booking. Ask engineering why the order was marked paid.",
+      "related": [
+        "GBP:2026-03-30"
+      ],
+      "severity": "high",
+      "title": "Order marked as paid, but no money was collected",
+      "type": "paid_without_payment"
+    },
+    {
+      "amount": "149.00",
+      "amount_minor": 14900,
+      "currency": "USD",
+      "evidence": [
+        "No payment event was received for payment reference pi_MUK5RFzBCEDiPUqQ1T1LdDkW.",
+        "The order was marked 'paid' at 31 Mar 2026 21:55 UTC.",
+        "The USD payout for 31 Mar 2026 matches the bank to the cent (TRF1113354487) without this order, so no money arrived for it."
+      ],
+      "exposure": [
+        {
+          "amount": "149.00",
+          "amount_minor": 14900,
+          "category": "not_collected",
+          "currency": "USD"
+        }
+      ],
+      "first_step": "Stop counting it as revenue and ask the customer to pay",
+      "id": "paid_without_payment:ORD-100267",
+      "ids": [
+        "ORD-100267",
+        "pi_MUK5RFzBCEDiPUqQ1T1LdDkW"
+      ],
+      "label": "Order ORD-100267",
+      "order_id": "ORD-100267",
+      "recommended_action": "Do not count this as revenue. Ask the customer to pay or cancel the booking. Ask engineering why the order was marked paid.",
+      "related": [
+        "USD:2026-03-31"
+      ],
+      "severity": "high",
+      "title": "Order marked as paid, but no money was collected",
+      "type": "paid_without_payment"
+    },
+    {
+      "amount": "79.00",
+      "amount_minor": 7900,
+      "currency": "EUR",
+      "evidence": [
+        "The order is 'pending' (last updated 3 Apr 2026 14:49 UTC).",
+        "Charge ch_Tymhgxwd7R0h2aD7Y9xPfLCL for EUR 79.00 succeeded at 3 Apr 2026 14:49 UTC.",
+        "The processor shows no refund."
+      ],
+      "exposure": [
+        {
+          "amount": "79.00",
+          "amount_minor": 7900,
+          "category": "book_correction",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Mark the order as paid and confirm the booking",
+      "id": "payment_on_pending_order:ORD-100339",
+      "ids": [
+        "ORD-100339",
+        "pi_RGsdQKdMrBehTe74jYgvzAzZ",
+        "ch_Tymhgxwd7R0h2aD7Y9xPfLCL"
+      ],
+      "label": "Order ORD-100339",
+      "order_id": "ORD-100339",
+      "recommended_action": "Mark the order as paid and make sure the customer has their booking. Ask engineering why the payment did not update the order.",
+      "related": [],
+      "severity": "medium",
+      "title": "Customer paid, but the order still says pending",
+      "type": "payment_on_pending_order"
+    },
+    {
+      "amount": "85.00",
+      "amount_minor": 8500,
+      "currency": "GBP",
+      "evidence": [
+        "The order is for GBP 85.00.",
+        "Charge ch_GGoqRtC6ly3YNsRcjCwoCAVW for EUR 85.00 succeeded at 28 Mar 2026 01:01 UTC.",
+        "Same figure, different currency: the checkout used the wrong currency."
+      ],
+      "exposure": [
+        {
+          "amount": "85.00",
+          "amount_minor": 8500,
+          "category": "book_correction",
+          "currency": "GBP"
+        },
+        {
+          "amount": "85.00",
+          "amount_minor": 8500,
+          "category": "book_correction",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Record the payment in the currency received",
+      "id": "currency_mismatch:ORD-100152",
+      "ids": [
+        "ORD-100152",
+        "pi_tx299RdU00rxjGRWTT1fjtpF",
+        "ch_GGoqRtC6ly3YNsRcjCwoCAVW"
+      ],
+      "label": "Order ORD-100152",
+      "order_id": "ORD-100152",
+      "recommended_action": "Record the payment in the currency actually received and agree with the customer whether the price stands. Ask engineering to fix the checkout currency.",
+      "related": [],
+      "severity": "medium",
+      "title": "Customer charged in a different currency from the order",
+      "type": "currency_mismatch"
+    },
+    {
+      "amount": "40.00",
+      "amount_minor": 4000,
+      "currency": "EUR",
+      "evidence": [
+        "Refund re_hQqBYPdB4xaahm7sV6CgFhNz for EUR 40.00 at 27 Mar 2026 15:24 UTC.",
+        "The books show 'paid' with EUR 0.00 refunded (last updated 26 Mar 2026 13:12 UTC)."
+      ],
+      "exposure": [
+        {
+          "amount": "40.00",
+          "amount_minor": 4000,
+          "category": "book_correction",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Record the refund against the order",
+      "id": "refund_not_in_books:ORD-100102",
+      "ids": [
+        "ORD-100102",
+        "pi_Wqq1SwdpJujKppRva1s7cdTL",
+        "re_hQqBYPdB4xaahm7sV6CgFhNz",
+        "ch_DRiS9mTVV7N7N1pUy8jpcRmL"
+      ],
+      "label": "Order ORD-100102",
+      "order_id": "ORD-100102",
+      "recommended_action": "Record the refund against the order: revenue is overstated by this amount. Ask engineering why the refund did not update the order.",
+      "related": [],
+      "severity": "medium",
+      "title": "Refund made, but not recorded in the books",
+      "type": "refund_not_in_books"
+    },
+    {
+      "amount": "69.00",
+      "amount_minor": 6900,
+      "currency": "EUR",
+      "evidence": [
+        "Refund re_zTCqNlrlPgHUqeWboBkW3Lfs for EUR 30.00 at 29 Mar 2026 13:24 UTC.",
+        "Refund re_Jb6Yib4Cs5X0VLRvh470B5h1 for EUR 69.00 at 30 Mar 2026 17:04 UTC.",
+        "The books show 'partially refunded' with EUR 30.00 refunded (last updated 29 Mar 2026 13:24 UTC).",
+        "The order was refunded in full, so it should say 'refunded'."
+      ],
+      "exposure": [
+        {
+          "amount": "69.00",
+          "amount_minor": 6900,
+          "category": "book_correction",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Record the refund against the order",
+      "id": "refund_not_in_books:ORD-100168",
+      "ids": [
+        "ORD-100168",
+        "pi_ZeVtVFZ8YpK6fGvJ19vQMnHs",
+        "re_zTCqNlrlPgHUqeWboBkW3Lfs",
+        "re_Jb6Yib4Cs5X0VLRvh470B5h1",
+        "ch_wu11ATvG4xqnW4LP0d6SK2QD"
+      ],
+      "label": "Order ORD-100168",
+      "order_id": "ORD-100168",
+      "recommended_action": "Record the refund against the order: revenue is overstated by this amount. Ask engineering why the refund did not update the order.",
+      "related": [],
+      "severity": "medium",
+      "title": "Refund made, but not recorded in the books",
+      "type": "refund_not_in_books"
+    },
+    {
+      "amount": "79.00",
+      "amount_minor": 7900,
+      "currency": "GBP",
+      "evidence": [
+        "Charge ch_FnsEGycstR8zGhqYb0x4kqij for GBP 79.00 succeeded at 31 Mar 2026 14:22 UTC.",
+        "Its payment intent pi_x3cFwrQgSMnSXuArBkwWyMYu is on no order, and its order reference ORD-100512 is not in the orders export."
+      ],
+      "exposure": [
+        {
+          "amount": "79.00",
+          "amount_minor": 7900,
+          "category": "unidentified_funds",
+          "currency": "GBP"
+        }
+      ],
+      "first_step": "Find the customer in the processor dashboard",
+      "id": "unmatched_charge:ch_FnsEGycstR8zGhqYb0x4kqij",
+      "ids": [
+        "ch_FnsEGycstR8zGhqYb0x4kqij",
+        "pi_x3cFwrQgSMnSXuArBkwWyMYu",
+        "ORD-100512"
+      ],
+      "label": "Charge ch_FnsEGycstR8zGhqYb0x4kqij",
+      "order_id": null,
+      "recommended_action": "Look the charge up in the processor dashboard to find the customer. If the order is missing from our export, restore it; if not, refund the charge.",
+      "related": [],
+      "severity": "medium",
+      "title": "Money received that matches no order",
+      "type": "unmatched_charge"
+    },
+    {
+      "amount": "492.23",
+      "amount_minor": 49223,
+      "currency": "GBP",
+      "evidence": [
+        "Reference TRF0566107079 for GBP 492.23 appears twice on the statement for 30 Mar 2026.",
+        "Only one GBP payout was due that day (activity on 28 Mar 2026), and the first line matches it to the cent."
+      ],
+      "exposure": [
+        {
+          "amount": "492.23",
+          "amount_minor": 49223,
+          "category": "unidentified_funds",
+          "currency": "GBP"
+        }
+      ],
+      "first_step": "Check the bank balance and remove the duplicate line",
+      "id": "duplicate_bank_line:TRF0566107079",
+      "ids": [
+        "TRF0566107079"
+      ],
+      "label": "Bank line TRF0566107079 on 30 Mar 2026",
+      "order_id": null,
+      "recommended_action": "Check the live bank balance. If the money arrived once (most likely: the reference is identical), delete the duplicate line from the cash book. If it arrived twice, tell the processor.",
+      "related": [],
+      "severity": "medium",
+      "title": "Same bank transfer listed twice in the statement",
+      "type": "duplicate_bank_line"
+    },
+    {
+      "amount": "150.00",
+      "amount_minor": 15000,
+      "currency": "EUR",
+      "evidence": [
+        "The books show 'refunded' with EUR 150.00 refunded (last updated 1 Apr 2026 10:17 UTC).",
+        "The processor shows no refund for this order.",
+        "The EUR payout for 1 Apr 2026 reached the bank (TRF2658282020, 3 Apr 2026) EUR 150.00 short of the processor activity we hold: exactly this refund. So the refund did go out; only its notification is missing."
+      ],
+      "exposure": [
+        {
+          "amount": "150.00",
+          "amount_minor": 15000,
+          "category": "book_correction",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Ask engineering to record the missing refund",
+      "id": "refund_event_missing:ORD-100226",
+      "ids": [
+        "ORD-100226",
+        "pi_sCuhv0hs5RaA5EAK1j5k9ibj",
+        "ch_MSEAuwifgQ7d0CGX6EouSavU",
+        "TRF2658282020"
+      ],
+      "label": "Order ORD-100226",
+      "order_id": "ORD-100226",
+      "recommended_action": "No money is missing: the bank payout confirms the refund went out. Ask engineering to add the missing refund record and find out why the webhook was lost.",
+      "related": [
+        "EUR:2026-04-01"
+      ],
+      "severity": "low",
+      "title": "Refund made, but its notification never reached our system",
+      "type": "refund_event_missing"
+    },
+    {
+      "amount": "1.80",
+      "amount_minor": 180,
+      "currency": "EUR",
+      "evidence": [
+        "Charge ch_Snxc4Tp7Upzo1dpYKMeRjAmb for EUR 129.00 succeeded at 26 Mar 2026 13:12 UTC.",
+        "Fee taken: EUR 3.99. The contract (1.5% + EUR 0.25) gives EUR 2.19.",
+        "The fee taken works out at about 2.9% + EUR 0.25."
+      ],
+      "exposure": [
+        {
+          "amount": "1.80",
+          "amount_minor": 180,
+          "category": "fee_recovery",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Claim the difference back from the processor",
+      "id": "fee_above_contract:ch_Snxc4Tp7Upzo1dpYKMeRjAmb",
+      "ids": [
+        "ORD-100101",
+        "ch_Snxc4Tp7Upzo1dpYKMeRjAmb",
+        "pi_hKfF231cV7cYsjVJeiBLdZLf"
+      ],
+      "label": "Charge ch_Snxc4Tp7Upzo1dpYKMeRjAmb on order ORD-100101",
+      "order_id": "ORD-100101",
+      "recommended_action": "Claim the difference back from the processor, quoting the charge ids.",
+      "related": [],
+      "severity": "low",
+      "title": "Processor fee above the contracted rate",
+      "type": "fee_above_contract"
+    },
+    {
+      "amount": "6.98",
+      "amount_minor": 698,
+      "currency": "EUR",
+      "evidence": [
+        "Charge ch_llHVevNgFR7tlbMiSWcjDn8v for EUR 499.00 succeeded at 26 Mar 2026 22:11 UTC.",
+        "Fee taken: EUR 14.72. The contract (1.5% + EUR 0.25) gives EUR 7.74.",
+        "The fee taken works out at about 2.9% + EUR 0.25."
+      ],
+      "exposure": [
+        {
+          "amount": "6.98",
+          "amount_minor": 698,
+          "category": "fee_recovery",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Claim the difference back from the processor",
+      "id": "fee_above_contract:ch_llHVevNgFR7tlbMiSWcjDn8v",
+      "ids": [
+        "ORD-100117",
+        "ch_llHVevNgFR7tlbMiSWcjDn8v",
+        "pi_lA5zQ9EdcY0A7TDqctx5cCm1"
+      ],
+      "label": "Charge ch_llHVevNgFR7tlbMiSWcjDn8v on order ORD-100117",
+      "order_id": "ORD-100117",
+      "recommended_action": "Claim the difference back from the processor, quoting the charge ids.",
+      "related": [],
+      "severity": "low",
+      "title": "Processor fee above the contracted rate",
+      "type": "fee_above_contract"
+    },
+    {
+      "amount": "1.22",
+      "amount_minor": 122,
+      "currency": "EUR",
+      "evidence": [
+        "Charge ch_pTD1bNzyygmA5vMqRLDlABwZ for EUR 87.35 succeeded at 26 Mar 2026 09:38 UTC.",
+        "Fee taken: EUR 2.78. The contract (1.5% + EUR 0.25) gives EUR 1.56.",
+        "The fee taken works out at about 2.9% + EUR 0.25."
+      ],
+      "exposure": [
+        {
+          "amount": "1.22",
+          "amount_minor": 122,
+          "category": "fee_recovery",
+          "currency": "EUR"
+        }
+      ],
+      "first_step": "Claim the difference back from the processor",
+      "id": "fee_above_contract:ch_pTD1bNzyygmA5vMqRLDlABwZ",
+      "ids": [
+        "ORD-100093",
+        "ch_pTD1bNzyygmA5vMqRLDlABwZ",
+        "pi_E0cBZbVj7NRMw4tMDQDzD8n9"
+      ],
+      "label": "Charge ch_pTD1bNzyygmA5vMqRLDlABwZ on order ORD-100093",
+      "order_id": "ORD-100093",
+      "recommended_action": "Claim the difference back from the processor, quoting the charge ids.",
+      "related": [],
+      "severity": "low",
+      "title": "Processor fee above the contracted rate",
+      "type": "fee_above_contract"
+    }
+  ],
+  "inputs": {
+    "bank_lines": 50,
+    "orders": 420,
+    "processor_events": 424
+  },
+  "payouts": [
+    {
+      "activity_date": "2026-03-23",
+      "bank_references": [
+        "TRF3263885049"
+      ],
+      "breakdown": {
+        "charges": 13,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "50.85",
+          "amount_minor": 5085
+        },
+        "gross": {
+          "amount": "3169.50",
+          "amount_minor": 316950
+        },
+        "ids": [
+          "ch_FxJyY3VLUWyDU1oX6NXbUP8l",
+          "ch_Hkb0tQhMzi22p5vba4Q5P9PX",
+          "ch_z95hgqg00GG56oRGuDYTpjbc",
+          "ch_CWV0XSnXPCMjeuVyAlcHcLcL",
+          "ch_7QkA8lSKGJ7lQLSnKLyzDYNa",
+          "ch_vMP3Y4gt0JtBvol1ag3cgqN4",
+          "ch_UlmrdN32VopvFli45tndwbEx",
+          "ch_83PJdZ4RlerNxf3qmZfPaY9B",
+          "ch_c1ZHHNAcbmBxEpGx4CQkic0k",
+          "ch_9QP2xRsjKj2y7JJCDXdrdydV",
+          "ch_clE4A5azvaeaLrzlb1WwkGiQ",
+          "ch_rlHApMFqBfjSoBNqbopVHUs3",
+          "ch_uejYJXtzP5t3Euyo93P69SBA"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "3118.65",
+        "amount_minor": 311865
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "3118.65",
+        "amount_minor": 311865
+      },
+      "status": "matched",
+      "value_date": "2026-03-25"
+    },
+    {
+      "activity_date": "2026-03-24",
+      "bank_references": [
+        "TRF0973591393"
+      ],
+      "breakdown": {
+        "charges": 19,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "41.55",
+          "amount_minor": 4155
+        },
+        "gross": {
+          "amount": "2449.20",
+          "amount_minor": 244920
+        },
+        "ids": [
+          "ch_WH7qzrGialDsXgzcWKcNu1BQ",
+          "ch_pJ7ChLcZFHp6TDlA217u9HAM",
+          "ch_zbELi4KdXtrKky3ij9xLeZUy",
+          "ch_S726byrKhhuc8fpUjToEgvaH",
+          "ch_gXUN5Wj74HikzH2sm2wBoD55",
+          "ch_gEDUezJaFqM0M3WWXP6NRG5Z",
+          "ch_zaYqZ8VMhEHg7dA0zG7te9zQ",
+          "ch_NfFqTu6ZhEK7KQmdlLzGgUEY",
+          "ch_xL9WuKBYlNvUssYpnHhbgKKU",
+          "ch_46HEVaqb9TWGcDLepZ4fz8Hb",
+          "ch_1DLDxpUiEopcjfPcdpYK5HXt",
+          "ch_hKypGBkTk0C0UXimYn6urwvE",
+          "ch_x1aGgFgWfEndM00mJejtDaGb",
+          "ch_Rqhl6WVZWTiKSqNEAtkmHR0Y",
+          "ch_np3GvjbmxCEUmhoBmKeHUsaA",
+          "ch_k16zevFpQowCYTPknNq0AWrE",
+          "ch_Njb0Lu8aHhfLk01mDPf7HftZ",
+          "ch_DcMiohzJkLTTX7mBkxWnYKGh",
+          "ch_vSxkyDR2R9MybN46w0R44J3A"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "2407.65",
+        "amount_minor": 240765
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "2407.65",
+        "amount_minor": 240765
+      },
+      "status": "matched",
+      "value_date": "2026-03-26"
+    },
+    {
+      "activity_date": "2026-03-25",
+      "bank_references": [
+        "TRF1900925531"
+      ],
+      "breakdown": {
+        "charges": 12,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "23.36",
+          "amount_minor": 2336
+        },
+        "gross": {
+          "amount": "1353.99",
+          "amount_minor": 135399
+        },
+        "ids": [
+          "ch_geBymVnKuu1tKGY4ajc6eGjA",
+          "ch_FcV2Lfq7EvDLuvMCRdx3NkU2",
+          "ch_3PDaQhqPEbAK9dZqjC6RDqYU",
+          "ch_oMeLnRXpzrGyiGGBQNPy8rA7",
+          "ch_Pp7bbkNgQorL87W5jgqNXp5u",
+          "ch_x9Y4f4JxMeKNK03Nm4rN3LLT",
+          "ch_V1YVdQ8jAj0SB8Te57DXnMDj",
+          "ch_WciVJdd61BhRvjh80uNlzMN9",
+          "ch_EdTy7spHW0Ts6fjKVL8VPoK8",
+          "ch_3bwoX3iTUuGNZl4F8d5VuTMH",
+          "ch_8abG4nmeDlemUaqTUNoV4YgS",
+          "ch_wnlqGieo4t5hFHSwmmxil1VU",
+          "re_b7pSFSC2EzVqeyRfDaZ2Jojd",
+          "re_R3hxKZotpaZbktu00FBMl9ni"
+        ],
+        "refunds": {
+          "amount": "50.00",
+          "amount_minor": 5000
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1280.63",
+        "amount_minor": 128063
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1280.63",
+        "amount_minor": 128063
+      },
+      "status": "matched",
+      "value_date": "2026-03-27"
+    },
+    {
+      "activity_date": "2026-03-26",
+      "bank_references": [
+        "TRF0777009558"
+      ],
+      "breakdown": {
+        "charges": 15,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "48.27",
+          "amount_minor": 4827
+        },
+        "gross": {
+          "amount": "2298.69",
+          "amount_minor": 229869
+        },
+        "ids": [
+          "ch_djYMVMcy47vLoU4cr1FiCYni",
+          "ch_9w3muYgjB7WB7XSjspPnuJZu",
+          "ch_pTD1bNzyygmA5vMqRLDlABwZ",
+          "ch_7rcLJfAhwKdy3QqRqD26RfSX",
+          "ch_sGP3FKNGxtS9Lil1YgeFSiWF",
+          "ch_Snxc4Tp7Upzo1dpYKMeRjAmb",
+          "ch_DRiS9mTVV7N7N1pUy8jpcRmL",
+          "ch_1NuosPiTwf6KVdqswsCmn9dE",
+          "ch_MJoClMvvLko5jgdPjpGi8o1c",
+          "ch_8zzTt8WzeMxB47SJKuiSvfA5",
+          "ch_XADtsaTUenWjasuZZM05DRtN",
+          "ch_Pl6oC10eMiZp3cUXAqZBmnfH",
+          "ch_7cKqA9Dxabzw1oqU4w6gFmhf",
+          "ch_xj74MfK6TxaXRzGkGEWRNUJY",
+          "ch_llHVevNgFR7tlbMiSWcjDn8v"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "2250.42",
+        "amount_minor": 225042
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "2250.42",
+        "amount_minor": 225042
+      },
+      "status": "matched",
+      "value_date": "2026-03-28"
+    },
+    {
+      "activity_date": "2026-03-27",
+      "bank_references": [
+        "TRF4913538121"
+      ],
+      "breakdown": {
+        "charges": 8,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "16.98",
+          "amount_minor": 1698
+        },
+        "gross": {
+          "amount": "996.00",
+          "amount_minor": 99600
+        },
+        "ids": [
+          "ch_0Fmfy6GA1nFDNt2mcEGBQb1g",
+          "ch_NmRcfbxcZJqLAgiTLr7VuWWM",
+          "ch_Jds9ZaiimFCAvqCWswEXXv3b",
+          "ch_ir6f19Y7rrGhQ2bprSVZKH2A",
+          "ch_p1qrDHhHXB0LDKQyExq7R3QY",
+          "ch_H1ezPgUGqnZq03a9BkT11Va4",
+          "ch_ByiLFnS1uRoxMeli00kDMknw",
+          "ch_66EmTYikFMjh0An0TjeWVZYX",
+          "re_hQqBYPdB4xaahm7sV6CgFhNz",
+          "re_TEodw3318XdCTg1o0FgWPf81"
+        ],
+        "refunds": {
+          "amount": "89.00",
+          "amount_minor": 8900
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "890.02",
+        "amount_minor": 89002
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "890.02",
+        "amount_minor": 89002
+      },
+      "status": "matched",
+      "value_date": "2026-03-29"
+    },
+    {
+      "activity_date": "2026-03-28",
+      "bank_references": [
+        "TRF8514512443"
+      ],
+      "breakdown": {
+        "charges": 18,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "54.69",
+          "amount_minor": 5469
+        },
+        "gross": {
+          "amount": "3341.20",
+          "amount_minor": 334120
+        },
+        "ids": [
+          "ch_GGoqRtC6ly3YNsRcjCwoCAVW",
+          "ch_4lQahCRpd7vcMpJEFEHTiRyT",
+          "ch_W6HFjqWJsXf2mRf7rHadpRdN",
+          "ch_dLXstdzMKqxsRzcYbAfRxFAV",
+          "ch_f8RNxRixiE5tjmEWT7noThHb",
+          "ch_hosJm2ZjAdRX79oFt9Lmv2vh",
+          "ch_hfz28H2hP7N1vof5Fq86eeUi",
+          "ch_UPR3x9WBE7s7u90XVW7Yu7SX",
+          "ch_sanytevV2WjWS7U679dXbzLM",
+          "ch_wu11ATvG4xqnW4LP0d6SK2QD",
+          "ch_G6HAl0lWhT51tCyWVq0TZGDf",
+          "ch_vG37U5uGiUoV3hoZNXiMbZWw",
+          "ch_TiueQhd5PgWTgKCqKJbLnsiA",
+          "ch_siUMTw3MXSpjokn2PDfPc58G",
+          "ch_3EcMyNAVwovbzMWHAYM1JK5z",
+          "ch_W1wFvM56L3Kt6QWEGii5ZFrz",
+          "ch_QQH40a0112udxSMZxlWnFga5",
+          "ch_WuU4SwPYcdxCDEmJFB37bF5c",
+          "re_wEl3zX4mRL86GYG457UkBzRd"
+        ],
+        "refunds": {
+          "amount": "29.00",
+          "amount_minor": 2900
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "3257.51",
+        "amount_minor": 325751
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "3257.51",
+        "amount_minor": 325751
+      },
+      "status": "matched",
+      "value_date": "2026-03-30"
+    },
+    {
+      "activity_date": "2026-03-29",
+      "bank_references": [
+        "TRF8340544031"
+      ],
+      "breakdown": {
+        "charges": 17,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "25.92",
+          "amount_minor": 2592
+        },
+        "gross": {
+          "amount": "1440.70",
+          "amount_minor": 144070
+        },
+        "ids": [
+          "ch_tSSJu6SBvKrgPdAgWK9hD56i",
+          "ch_LDVRXt6xtBl0vXRelpFGxtCa",
+          "ch_JV0kDcZc2HXACQP2a7uRt4CG",
+          "ch_dM4oxtsH0xL1jWVynMlsfcE0",
+          "ch_AtdSRzJ34WzXGVsNVRmN48mj",
+          "ch_jb5HW5BgcTHgtHcYiGerELlQ",
+          "ch_9aeoVLhz1Z2ULuvJbh9h4W8o",
+          "ch_V8Pr8cn42WbT9BJJCo6Pmm8d",
+          "ch_YtMYGTedvBSFPbhpKaDBr5RG",
+          "ch_LohLNa5eotaRB9lfTKzmkmxW",
+          "ch_GtxBUWBhMKqGukw27BM2FW7i",
+          "ch_wLFqMcZBqpp66bhsThXJ2d0f",
+          "ch_F2p0ZTpeF2JqQTmgg6aNoagz",
+          "ch_3V3hbASLv5jTmxYJsPvVu1Q5",
+          "ch_nGdmX4SssA6HRBg5fpmpeYQb",
+          "ch_uCyzUULcnef2D4W7y3A6wZW7",
+          "ch_bTAUKzDiaywJHc5ooEXLsekk",
+          "re_XcDGkoyVmGZjvHrShKvEcw6T",
+          "re_zTCqNlrlPgHUqeWboBkW3Lfs"
+        ],
+        "refunds": {
+          "amount": "161.00",
+          "amount_minor": 16100
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1253.78",
+        "amount_minor": 125378
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1253.78",
+        "amount_minor": 125378
+      },
+      "status": "matched",
+      "value_date": "2026-03-31"
+    },
+    {
+      "activity_date": "2026-03-30",
+      "bank_references": [
+        "TRF7916319496"
+      ],
+      "breakdown": {
+        "charges": 14,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "31.75",
+          "amount_minor": 3175
+        },
+        "gross": {
+          "amount": "1879.85",
+          "amount_minor": 187985
+        },
+        "ids": [
+          "ch_m96wiUKL9tyYRu6jfwTiPB3g",
+          "ch_rpGFrvMS4rLx3pjxlGN3L83b",
+          "ch_6zJZam64d3P6mW0uU8H343jU",
+          "ch_j1KBHvMJxy2tY7VjLxtJzchu",
+          "ch_7qepTSmd0hU3zgX77G4jj671",
+          "ch_MSEAuwifgQ7d0CGX6EouSavU",
+          "ch_RAwXwuu8Ne2ZKThXkJ0CYEjs",
+          "ch_3BMYNLduUnP5mgCbYPMPBxnF",
+          "ch_vPT89YqszJeCog4KMyebwfPb",
+          "ch_5vTxcUNxQLSM5qdjBiP6aBsD",
+          "ch_5KGjNHtDZK1Ea6Z7d05gbGxD",
+          "ch_CnRuWcQVD2yhvYiVve7MPAkf",
+          "ch_2dL9LyEKvkN79juwdpnET52l",
+          "ch_SQhrrzq0DkW151283bmm9rTh",
+          "re_PrKe4i9gRqyZflQ5ypm5grea",
+          "re_Jb6Yib4Cs5X0VLRvh470B5h1"
+        ],
+        "refunds": {
+          "amount": "156.35",
+          "amount_minor": 15635
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1691.75",
+        "amount_minor": 169175
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1691.75",
+        "amount_minor": 169175
+      },
+      "status": "matched",
+      "value_date": "2026-04-01"
+    },
+    {
+      "activity_date": "2026-03-31",
+      "bank_references": [
+        "TRF2841530961"
+      ],
+      "breakdown": {
+        "charges": 15,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "46.36",
+          "amount_minor": 4636
+        },
+        "gross": {
+          "amount": "2838.33",
+          "amount_minor": 283833
+        },
+        "ids": [
+          "ch_ZReg26mgbzeergEnsLHpXoi5",
+          "ch_bi7Jw3FeQumbunXd5yQPxNDx",
+          "ch_vF8MgTcgY2PDvmBDwsa5JuXx",
+          "ch_HMlHC4GFf5w0SS7neSjaBspT",
+          "ch_dmXbQTY7kPXQ9Psh0UXhHsHp",
+          "ch_CgFWT4bFfdNK4HaneMmZYbYG",
+          "ch_e8LGLfJWxZq0cgEqyo6BqBZr",
+          "ch_0mrPJLc9hzy8h6SdlZuMdjRM",
+          "ch_VbSu1lNyw7KqzgBCVuV1DHvz",
+          "ch_xpuNsRcbmZ4zmrLLFGPQpRjQ",
+          "ch_TcmnNwny9FrfjzLG2nqBPnr5",
+          "ch_KXlM3nxha8F6jwGZPkisNT8B",
+          "ch_gig64qu4tTZnxk2aLjdCcxZq",
+          "ch_88rDiMF2ipgtP5VoWol17g4w",
+          "ch_JXRsXL3vSfcukasKaBW9kusd",
+          "re_elnA25SDDgacwtAdQYLAcwy8"
+        ],
+        "refunds": {
+          "amount": "131.00",
+          "amount_minor": 13100
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "2660.97",
+        "amount_minor": 266097
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "2660.97",
+        "amount_minor": 266097
+      },
+      "status": "matched",
+      "value_date": "2026-04-02"
+    },
+    {
+      "activity_date": "2026-04-01",
+      "bank_references": [
+        "TRF2658282020"
+      ],
+      "breakdown": {
+        "charges": 7,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "25.50",
+          "amount_minor": 2550
+        },
+        "gross": {
+          "amount": "1581.35",
+          "amount_minor": 158135
+        },
+        "ids": [
+          "ch_uqDMoutvTnGy7gaE7VARj8NJ",
+          "ch_qlbzAzZ3Y3MNYkjrb9gl4WHA",
+          "ch_GbeEPWdWQsmkf8WUp8mS2fH6",
+          "ch_CBz6ARmB4EilRBzxriNCZp1c",
+          "ch_su0kexaxzgJWYuxELFWzlSWD",
+          "ch_9lSi7n6ppx7HVu2Ynpv0j3xt",
+          "ch_CpuMV9BQ67GCuQ359FcRFSsh"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "-150.00",
+        "amount_minor": -15000
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1555.85",
+        "amount_minor": 155585
+      },
+      "explained_by": "refund_event_missing:ORD-100226",
+      "received": {
+        "amount": "1405.85",
+        "amount_minor": 140585
+      },
+      "status": "explained",
+      "value_date": "2026-04-03"
+    },
+    {
+      "activity_date": "2026-04-02",
+      "bank_references": [
+        "TRF1696970463"
+      ],
+      "breakdown": {
+        "charges": 16,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "38.42",
+          "amount_minor": 3842
+        },
+        "gross": {
+          "amount": "2292.19",
+          "amount_minor": 229219
+        },
+        "ids": [
+          "ch_omrksNp3RYd2857oSlMVSYYx",
+          "ch_Bb7M6gS4rbxkulpNCtxAsium",
+          "ch_l4QvHHwbjdBQAYLx000u9bdN",
+          "ch_ZndRALQU5nvyFfPh7tZwax6X",
+          "ch_6WoXQ8hJSBa9bjayuAqCiBna",
+          "ch_AN3VZpcto7KTv30bkTQon12n",
+          "ch_vMm7CY6gz4wlfjSZvrbadFsi",
+          "ch_8SLJQvXJ3qp4RDki715KWx7J",
+          "ch_MVYpR2AG17L6Jpnb37b0zBHV",
+          "ch_pNjmP1iw01CVyKw25RMLBCXy",
+          "ch_LD0Bi84aPdFGRniGLflisMLE",
+          "ch_TCGD51Uqtdi5tr4htRUer1Hr",
+          "ch_YWtyAmT7h0Ko5R5BDS6TtVe2",
+          "ch_14bN5pZZ72jTvVJ0MFEtUqAq",
+          "ch_5N5q4tmcCSvohYo5KurVA0dp",
+          "ch_dJmD2Qil02HpmeoBjeQnpdMX"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "2253.77",
+        "amount_minor": 225377
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "2253.77",
+        "amount_minor": 225377
+      },
+      "status": "matched",
+      "value_date": "2026-04-04"
+    },
+    {
+      "activity_date": "2026-04-03",
+      "bank_references": [
+        "TRF8931351347"
+      ],
+      "breakdown": {
+        "charges": 13,
+        "disputes": {
+          "amount": "364.00",
+          "amount_minor": 36400
+        },
+        "fees": {
+          "amount": "27.72",
+          "amount_minor": 2772
+        },
+        "gross": {
+          "amount": "1627.50",
+          "amount_minor": 162750
+        },
+        "ids": [
+          "ch_kZWpuBVE2S5CA6XZC5vVV8ix",
+          "ch_pfv3uw1NH3ishsFxtm7uFFnR",
+          "ch_xLQuhD009tonRABWyruiiYre",
+          "ch_FDSgJPK9fF77JovY3MNw0m3N",
+          "ch_VLZSmPcLQCv9nqeHpzGDkEaM",
+          "ch_2MY2QnWQEzN2XlKlZysiphb0",
+          "ch_KbWFRTakWg9C3JNHniThz0wA",
+          "ch_BFEfAwWgyJoPRD81VQyDHYLo",
+          "ch_wj62te9KTqpAzrAf6Zczoen3",
+          "ch_Tymhgxwd7R0h2aD7Y9xPfLCL",
+          "ch_NWvYjke3eankYT0itA1YhdnZ",
+          "ch_s2LMeeRbvzNbCiZsFDak9dpf",
+          "ch_wN0H4Z3WAyfsvg34vLgCuXtz",
+          "dp_Hqk9peWbXVq0cvNHET5BU3Ye"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1235.78",
+        "amount_minor": 123578
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1235.78",
+        "amount_minor": 123578
+      },
+      "status": "matched",
+      "value_date": "2026-04-05"
+    },
+    {
+      "activity_date": "2026-04-04",
+      "bank_references": [
+        "TRF7929633597"
+      ],
+      "breakdown": {
+        "charges": 20,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "39.93",
+          "amount_minor": 3993
+        },
+        "gross": {
+          "amount": "2322.85",
+          "amount_minor": 232285
+        },
+        "ids": [
+          "ch_e9661Qck7nlDZ6zn95Towu5P",
+          "ch_J52DPVFRHAn0KYScdqPQkAtg",
+          "ch_5fdX0M8DZgZ9qeR8PYnZ4osG",
+          "ch_PKyiNKgM4w0ekVhKacbcu3T7",
+          "ch_Gdzi5bT1MqhUYTh6G9fRs1kv",
+          "ch_yPq5baue6btHsEDkU47jairW",
+          "ch_d1EEuaLgm1hsF2YcwfEsUyhy",
+          "ch_lQ69u9NajuPaKRgcl8n3T4r7",
+          "ch_64hvYqfcHibRTDZr0SAXE1Mp",
+          "ch_P35Jim64ugXrRBuJYwfNJ2Yn",
+          "ch_4t0ACzK32ZCSaDrx8FyQTWWi",
+          "ch_hZ1se79l2NTVrsoYAXmHHLCx",
+          "ch_wqGgfcvW0jjxyJj0S41eyTJ4",
+          "ch_VHske90mFT8P2RU6XwYjBojx",
+          "ch_uL4ZuucQkkaeSEozbhaDj0xj",
+          "ch_ks81ZWagVcxihxo9r46vKFtq",
+          "ch_vK3ks6eBgedftw3TaUQCqTc7",
+          "ch_myqxWftHBKqX5WNZWysQ4h6v",
+          "ch_cVCgHcq4PTbs30ipXuX57gSR",
+          "ch_2S575uznwBW6eKE6zbU6f5t1"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "2282.92",
+        "amount_minor": 228292
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "2282.92",
+        "amount_minor": 228292
+      },
+      "status": "matched",
+      "value_date": "2026-04-06"
+    },
+    {
+      "activity_date": "2026-04-05",
+      "bank_references": [
+        "TRF9557633718"
+      ],
+      "breakdown": {
+        "charges": 16,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "21.25",
+          "amount_minor": 2125
+        },
+        "gross": {
+          "amount": "1146.83",
+          "amount_minor": 114683
+        },
+        "ids": [
+          "ch_PW7jSoHQ8RS2nhESCRL45mCt",
+          "ch_U8r6kjyE3an5MRLXYx7VfrmU",
+          "ch_MxbKr0EsfG0NeArX3MmV8t3u",
+          "ch_6d8hfQdT6NBp5x18wu6XAtsp",
+          "ch_itrMXLVe0asdXm9btnmjoZ3P",
+          "ch_mq4dYGYUeP7CM6UnjZ9F1zT3",
+          "ch_2ulfUxBmWSoYJFBbMPWbWR4a",
+          "ch_XSEVKz39EYFEb1UA41qmePFs",
+          "ch_DvfnqdEFyhw6qvN1DFtRS7AN",
+          "ch_9baBSpcYcaiAUw709TuuXgda",
+          "ch_cdESltyP27pFPLeCajvLLMzr",
+          "ch_rjNilgYg26EYvDXfcy9FgYk1",
+          "ch_1L2zBZjVpfGBlZgpP3CMkk54",
+          "ch_lTx67V6Hl0oKLLmdBtxDu2vB",
+          "ch_THgBRzEE9X47qCqssFxSm7V9",
+          "ch_0fnJvUkBg5mGy956gW5Un4Pi"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "EUR",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1125.58",
+        "amount_minor": 112558
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1125.58",
+        "amount_minor": 112558
+      },
+      "status": "matched",
+      "value_date": "2026-04-07"
+    },
+    {
+      "activity_date": "2026-03-23",
+      "bank_references": [
+        "TRF6901812130"
+      ],
+      "breakdown": {
+        "charges": 9,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "16.68",
+          "amount_minor": 1668
+        },
+        "gross": {
+          "amount": "990.35",
+          "amount_minor": 99035
+        },
+        "ids": [
+          "ch_oeepp5Kp7PuiTrbkLoP5A7B1",
+          "ch_quKtXStShNLGUlDTH6uxRtQR",
+          "ch_G0aetpUgU0DYsdXxsFdxX4ZN",
+          "ch_SBFFtC1VroYFAmjW1F85ryi3",
+          "ch_lnTgUZN70Jf0fT5ozawe4PEZ",
+          "ch_Q40qMCV9M6lEpFKrbuHBSLB1",
+          "ch_mU71TlgaYkoeVv5ZpnPASr8A",
+          "ch_meR3np9HE3wK2lD0QwZshpwg",
+          "ch_bqAq3pmTtnV7Musc6icyHaAV"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "973.67",
+        "amount_minor": 97367
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "973.67",
+        "amount_minor": 97367
+      },
+      "status": "matched",
+      "value_date": "2026-03-25"
+    },
+    {
+      "activity_date": "2026-03-24",
+      "bank_references": [
+        "TRF4418977120"
+      ],
+      "breakdown": {
+        "charges": 5,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "18.08",
+          "amount_minor": 1808
+        },
+        "gross": {
+          "amount": "1137.00",
+          "amount_minor": 113700
+        },
+        "ids": [
+          "ch_u4Dbhu33tQEdKgkwwcPzcP56",
+          "ch_gc5QdtMk3hC01ldih40oidYi",
+          "ch_F2ZQLnPvkyNfeRtMjDjbacUs",
+          "ch_qeMaM6GcwcvrBkZn5JWLwrqc",
+          "ch_3lJSJfPj9Zyjf7TnE2rR0L8P"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1118.92",
+        "amount_minor": 111892
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1118.92",
+        "amount_minor": 111892
+      },
+      "status": "matched",
+      "value_date": "2026-03-26"
+    },
+    {
+      "activity_date": "2026-03-25",
+      "bank_references": [
+        "TRF2858029010"
+      ],
+      "breakdown": {
+        "charges": 4,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "13.99",
+          "amount_minor": 1399
+        },
+        "gross": {
+          "amount": "878.00",
+          "amount_minor": 87800
+        },
+        "ids": [
+          "ch_NPad5XqPHWXxE1Wu4tDaKsVb",
+          "ch_tX5RdnDxyGAD76a603CftygC",
+          "ch_8DNKpMG9gzyyX9HHoRB0M5Ac",
+          "ch_hiyUotgf4wRWX1RkK50aWM6o"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "864.01",
+        "amount_minor": 86401
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "864.01",
+        "amount_minor": 86401
+      },
+      "status": "matched",
+      "value_date": "2026-03-27"
+    },
+    {
+      "activity_date": "2026-03-26",
+      "bank_references": [
+        "TRF9465166481"
+      ],
+      "breakdown": {
+        "charges": 10,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "19.83",
+          "amount_minor": 1983
+        },
+        "gross": {
+          "amount": "1186.34",
+          "amount_minor": 118634
+        },
+        "ids": [
+          "ch_X0KLWNj3HFsPdAvFAqpJLPcf",
+          "ch_qZfMAuc1YowxLH992ejl7hes",
+          "ch_Nq5x3A0STyi4NvhPXAwQ4zLv",
+          "ch_EsFvHrEwN1lfb8dWhL2bV2T3",
+          "ch_FrHkCHX8JyFry9m2Wdp6RvGR",
+          "ch_r83RcCqZQsWRyF6uDF6mVjGQ",
+          "ch_V3vQnvXUe6LR5Dlw3H5TZrwQ",
+          "ch_fJ205eH5qYrU9PvDgiy8TUAC",
+          "ch_ygWoHdL2lkSFbMyY6qM7K4CX",
+          "ch_97v1GUwLiepPPag7EL2KP0do"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1166.51",
+        "amount_minor": 116651
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1166.51",
+        "amount_minor": 116651
+      },
+      "status": "matched",
+      "value_date": "2026-03-28"
+    },
+    {
+      "activity_date": "2026-03-27",
+      "bank_references": [
+        "TRF5294224093"
+      ],
+      "breakdown": {
+        "charges": 12,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "32.61",
+          "amount_minor": 3261
+        },
+        "gross": {
+          "amount": "2010.50",
+          "amount_minor": 201050
+        },
+        "ids": [
+          "ch_kJdh4v6x3RpDSlFuZkBzrc4U",
+          "ch_DGR4rAoPGYqYjvGt8cHXJMNr",
+          "ch_Amydrrg1ivgviGntV9z5Jj8W",
+          "ch_pYFWK4D1lV4cQBZZ2U9HocMD",
+          "ch_Nq2x3fRPwA6Cec3xzgRV0o7a",
+          "ch_VkagRukx01U8nr9UC78BjLnZ",
+          "ch_iDB4n2BCQaPg4h1epHK7vs6l",
+          "ch_Cy5nylp66jVRZnAQGyBNnJUS",
+          "ch_6XYgkcUBY1KvuMB7HkbDeuWN",
+          "ch_SKoJY7xMFC8bZjsZYebdvmvK",
+          "ch_awBeRTPQR13h0fjlGPm3Nzur",
+          "ch_kfqqP3JLd6CsBRFszpqBtqvq"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1977.89",
+        "amount_minor": 197789
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1977.89",
+        "amount_minor": 197789
+      },
+      "status": "matched",
+      "value_date": "2026-03-29"
+    },
+    {
+      "activity_date": "2026-03-28",
+      "bank_references": [
+        "TRF0566107079"
+      ],
+      "breakdown": {
+        "charges": 6,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "9.25",
+          "amount_minor": 925
+        },
+        "gross": {
+          "amount": "536.48",
+          "amount_minor": 53648
+        },
+        "ids": [
+          "ch_dPfxsgmHFLlbzPhKfgNL81qG",
+          "ch_sCYCxcLHpqfU2ui0k14hm4KN",
+          "ch_B9yvUCDqbVjTC5xLqfvGTKq7",
+          "ch_r6s4FGhoN8DHFFsn0gbCihs2",
+          "ch_XBDQkhebMYkuGgbte2iafX2J",
+          "ch_uBhTQYaTAHB5jU3ZupsFQRtb",
+          "re_lvs8PMVBCqXH7KZdPpPu50R6",
+          "re_UR46tWvUKwkz9tGL3LiadHR6"
+        ],
+        "refunds": {
+          "amount": "35.00",
+          "amount_minor": 3500
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [
+        "TRF0566107079"
+      ],
+      "expected": {
+        "amount": "492.23",
+        "amount_minor": 49223
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "492.23",
+        "amount_minor": 49223
+      },
+      "status": "matched",
+      "value_date": "2026-03-30"
+    },
+    {
+      "activity_date": "2026-03-29",
+      "bank_references": [
+        "TRF6182673497"
+      ],
+      "breakdown": {
+        "charges": 12,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "21.73",
+          "amount_minor": 2173
+        },
+        "gross": {
+          "amount": "1287.68",
+          "amount_minor": 128768
+        },
+        "ids": [
+          "ch_T86gReeR68ghs9TWikpxSsAQ",
+          "ch_UYZhdfcflUTv7SDU2eqpT9DT",
+          "ch_Ztgj3KA2LDg8fU2j7w8RqNtW",
+          "ch_gS1aoDjqxMYoNCcouneab8N4",
+          "ch_mDa2AgEkUF1a0TcpQZdkt3EF",
+          "ch_z42vvbl2nJkml5E7eAjJkchy",
+          "ch_Fci34qQRpsaT1EmyflhUUbUW",
+          "ch_silSLDzotgNiYfjeqCUD29Eh",
+          "ch_a95wi2FjAJxiWbZxFjUlivkf",
+          "ch_W4mz9RkFYtHFiusDadimvBZk",
+          "ch_7fjGA2fj5Z0vA5jr6iHwzDTu",
+          "ch_jmjFNjNXH7xmZGr2aKDvyQXp"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1265.95",
+        "amount_minor": 126595
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1265.95",
+        "amount_minor": 126595
+      },
+      "status": "matched",
+      "value_date": "2026-03-31"
+    },
+    {
+      "activity_date": "2026-03-30",
+      "bank_references": [
+        "TRF1080737748"
+      ],
+      "breakdown": {
+        "charges": 7,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "8.43",
+          "amount_minor": 843
+        },
+        "gross": {
+          "amount": "467.34",
+          "amount_minor": 46734
+        },
+        "ids": [
+          "ch_WlVE7RoUluHh4qauVl67VmCK",
+          "ch_1fZJnjvCuB88D6nv54kSLLTx",
+          "ch_fNlv1E1c0QqY6vou2sARAlvF",
+          "ch_y7yVsxCaec6k8hytATEsTuuU",
+          "ch_m2z2z2nKprcpNhhJktNya5gu",
+          "ch_QEq8JdY5KrGgtheVaHWdFvRH",
+          "ch_9QJ0YQKMGGWXoQ556fQh3zHH"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "458.91",
+        "amount_minor": 45891
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "458.91",
+        "amount_minor": 45891
+      },
+      "status": "matched",
+      "value_date": "2026-04-01"
+    },
+    {
+      "activity_date": "2026-03-31",
+      "bank_references": [
+        "TRF3240520971"
+      ],
+      "breakdown": {
+        "charges": 4,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "8.71",
+          "amount_minor": 871
+        },
+        "gross": {
+          "amount": "526.00",
+          "amount_minor": 52600
+        },
+        "ids": [
+          "ch_6u1EtRewqesZTj1ZGAmh10xR",
+          "ch_imjq5YpxdZrzAffY7cMedwxy",
+          "ch_FnsEGycstR8zGhqYb0x4kqij",
+          "ch_Dfd20GA5r3wcHP3PMd6LNzAx"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "517.29",
+        "amount_minor": 51729
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "517.29",
+        "amount_minor": 51729
+      },
+      "status": "matched",
+      "value_date": "2026-04-02"
+    },
+    {
+      "activity_date": "2026-04-01",
+      "bank_references": [
+        "TRF8290778645"
+      ],
+      "breakdown": {
+        "charges": 7,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "13.37",
+          "amount_minor": 1337
+        },
+        "gross": {
+          "amount": "796.98",
+          "amount_minor": 79698
+        },
+        "ids": [
+          "ch_bcAHQmLPlLMbU703KAlG2BQn",
+          "ch_BMBVyMJApfPad9jQ3dEQUcWC",
+          "ch_yqtDPnxsSatrWZflQJlYXqSb",
+          "ch_1M1TzoK7k6B414yPzd0T3jJU",
+          "ch_gnPzd8LY5LgFgsHEBlo1GNge",
+          "ch_NmRDYMSEDeGKnDFQYFYbxyte",
+          "ch_ntVh0Utjmh18tltnz11vGufj",
+          "re_MlgkAF9Wn7Xc5k118MzSlGwc"
+        ],
+        "refunds": {
+          "amount": "149.00",
+          "amount_minor": 14900
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "634.61",
+        "amount_minor": 63461
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "634.61",
+        "amount_minor": 63461
+      },
+      "status": "matched",
+      "value_date": "2026-04-03"
+    },
+    {
+      "activity_date": "2026-04-02",
+      "bank_references": [
+        "TRF5753106104"
+      ],
+      "breakdown": {
+        "charges": 5,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "14.30",
+          "amount_minor": 1430
+        },
+        "gross": {
+          "amount": "885.00",
+          "amount_minor": 88500
+        },
+        "ids": [
+          "ch_HJb9W4bPH7u7mgKVnPeeJzCE",
+          "ch_t6FHMA0gzCdCreAfDzFmbyP8",
+          "ch_8wqBJihz0CixQnXLxblTa5ge",
+          "ch_vxB35AZKWMcLS0hfGoJZ2Vr6",
+          "ch_oPg6WgYe3yQE57C96YaD0tDc",
+          "re_mwNhojUlvqg4UX4vFEGcnyMu"
+        ],
+        "refunds": {
+          "amount": "99.00",
+          "amount_minor": 9900
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "771.70",
+        "amount_minor": 77170
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "771.70",
+        "amount_minor": 77170
+      },
+      "status": "matched",
+      "value_date": "2026-04-04"
+    },
+    {
+      "activity_date": "2026-04-03",
+      "bank_references": [
+        "TRF0302130292"
+      ],
+      "breakdown": {
+        "charges": 10,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "26.80",
+          "amount_minor": 2680
+        },
+        "gross": {
+          "amount": "1650.00",
+          "amount_minor": 165000
+        },
+        "ids": [
+          "ch_V2Trp8bwtE86r4rG69k9HZ8T",
+          "ch_m3gisskkoQZh14DHJvSWrqyh",
+          "ch_HX4srcrNc7tu7UfP94nfUTgK",
+          "ch_wTCFedLYYmjwpbQTrLCjai2Q",
+          "ch_1iigt5h4JbBAakaS0LPzfpNN",
+          "ch_nefaXaa6yci9aTT6FYE63MU8",
+          "ch_DqlJ9GQ4ACiBwYBagAxuY519",
+          "ch_AmE0tJ7c6fTYT5CwVdESlzgD",
+          "ch_xC8bEHkU67RlQl3PNhoSsNVV",
+          "ch_g41J85RTJECu2vRSN6hCsHkB"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1623.20",
+        "amount_minor": 162320
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1623.20",
+        "amount_minor": 162320
+      },
+      "status": "matched",
+      "value_date": "2026-04-05"
+    },
+    {
+      "activity_date": "2026-04-04",
+      "bank_references": [
+        "TRF8810222966"
+      ],
+      "breakdown": {
+        "charges": 4,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "12.40",
+          "amount_minor": 1240
+        },
+        "gross": {
+          "amount": "772.70",
+          "amount_minor": 77270
+        },
+        "ids": [
+          "ch_QZacVrGqLa2d82jWlKw6mFwc",
+          "ch_gZwtsVqX42kRUP1HGQrjJBCi",
+          "ch_4FgYZGmV7FRMRePRDfDNdvdm",
+          "ch_BlAl3zuXopNnzc2hL7vXJRqL"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "760.30",
+        "amount_minor": 76030
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "760.30",
+        "amount_minor": 76030
+      },
+      "status": "matched",
+      "value_date": "2026-04-06"
+    },
+    {
+      "activity_date": "2026-04-05",
+      "bank_references": [
+        "TRF8195182715"
+      ],
+      "breakdown": {
+        "charges": 10,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "26.85",
+          "amount_minor": 2685
+        },
+        "gross": {
+          "amount": "1654.84",
+          "amount_minor": 165484
+        },
+        "ids": [
+          "ch_r1kYa7lxw2GuVluCkJAEvtrd",
+          "ch_DPKPnnTgfVGM9LgVLDkK9qnb",
+          "ch_jAJ7rGK5B4kEFB0XN5wFXWn4",
+          "ch_RzZB80gH4b8P6k60AXgwmtbm",
+          "ch_cz2Pqavcem85Y5cS6VpDfpmU",
+          "ch_JyfsllSRFVS9UvvSQza5ggYH",
+          "ch_Lf5Nj9DogvLAxvNbcWJBo3qC",
+          "ch_KUN51S5PMVd784ALfzW1nasc",
+          "ch_n5b054bBMnUV7JeSkqE42ykp",
+          "ch_Eaf55BDMgfRcgQgQLTANdUru"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "GBP",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1627.99",
+        "amount_minor": 162799
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1627.99",
+        "amount_minor": 162799
+      },
+      "status": "matched",
+      "value_date": "2026-04-07"
+    },
+    {
+      "activity_date": "2026-03-24",
+      "bank_references": [
+        "TRF9252370123"
+      ],
+      "breakdown": {
+        "charges": 1,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "108",
+          "amount_minor": 108
+        },
+        "gross": {
+          "amount": "3000",
+          "amount_minor": 3000
+        },
+        "ids": [
+          "ch_Qja1gCnrAzDABH0Efnj85Dh8"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "2892",
+        "amount_minor": 2892
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "2892",
+        "amount_minor": 2892
+      },
+      "status": "matched",
+      "value_date": "2026-03-26"
+    },
+    {
+      "activity_date": "2026-03-25",
+      "bank_references": [
+        "TRF0019294186"
+      ],
+      "breakdown": {
+        "charges": 2,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "720",
+          "amount_minor": 720
+        },
+        "gross": {
+          "amount": "20000",
+          "amount_minor": 20000
+        },
+        "ids": [
+          "ch_YMs1eTLzp5R3JrRPa662qaF6",
+          "ch_iK8NAgEEi6w2PsrunTi7PAik"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "19280",
+        "amount_minor": 19280
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "19280",
+        "amount_minor": 19280
+      },
+      "status": "matched",
+      "value_date": "2026-03-27"
+    },
+    {
+      "activity_date": "2026-03-26",
+      "bank_references": [
+        "TRF5336212455"
+      ],
+      "breakdown": {
+        "charges": 3,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "1433",
+          "amount_minor": 1433
+        },
+        "gross": {
+          "amount": "39800",
+          "amount_minor": 39800
+        },
+        "ids": [
+          "ch_a25H42wZJe6HSR0D3TtqiP36",
+          "ch_c0zeNj6Txd6np7W8Z8lGunx1",
+          "ch_j3eGyVY8gmDRX2kvG2eugDoy"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "38367",
+        "amount_minor": 38367
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "38367",
+        "amount_minor": 38367
+      },
+      "status": "matched",
+      "value_date": "2026-03-28"
+    },
+    {
+      "activity_date": "2026-03-27",
+      "bank_references": [
+        "TRF1284041806"
+      ],
+      "breakdown": {
+        "charges": 3,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "886",
+          "amount_minor": 886
+        },
+        "gross": {
+          "amount": "24600",
+          "amount_minor": 24600
+        },
+        "ids": [
+          "ch_0Tpdx800P5BdAXsHMrfp1Vl1",
+          "ch_HmSwCwcmTilMzGctFN7PToi1",
+          "ch_VdrMJHqcyMtZ3a25yqgppAse"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "23714",
+        "amount_minor": 23714
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "23714",
+        "amount_minor": 23714
+      },
+      "status": "matched",
+      "value_date": "2026-03-29"
+    },
+    {
+      "activity_date": "2026-03-29",
+      "bank_references": [
+        "TRF0489314364"
+      ],
+      "breakdown": {
+        "charges": 2,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "533",
+          "amount_minor": 533
+        },
+        "gross": {
+          "amount": "14800",
+          "amount_minor": 14800
+        },
+        "ids": [
+          "ch_ahuVhs0ti4lLFgn04FxitaCY",
+          "ch_Swxun42bta6xcy9uEN50kga9"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "14267",
+        "amount_minor": 14267
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "14267",
+        "amount_minor": 14267
+      },
+      "status": "matched",
+      "value_date": "2026-03-31"
+    },
+    {
+      "activity_date": "2026-03-30",
+      "bank_references": [
+        "TRF4943849681"
+      ],
+      "breakdown": {
+        "charges": 1,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "353",
+          "amount_minor": 353
+        },
+        "gross": {
+          "amount": "9800",
+          "amount_minor": 9800
+        },
+        "ids": [
+          "ch_ZBBdzhynG9FvCce5YkhHycXe"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "9447",
+        "amount_minor": 9447
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "9447",
+        "amount_minor": 9447
+      },
+      "status": "matched",
+      "value_date": "2026-04-01"
+    },
+    {
+      "activity_date": "2026-04-02",
+      "bank_references": [
+        "TRF1624915934"
+      ],
+      "breakdown": {
+        "charges": 2,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "1181",
+          "amount_minor": 1181
+        },
+        "gross": {
+          "amount": "32800",
+          "amount_minor": 32800
+        },
+        "ids": [
+          "ch_qSq7Y76cclQeEh4SYT1EFShF",
+          "ch_zXksuRxLklZ6kxxNN4cLiz7Q"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "31619",
+        "amount_minor": 31619
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "31619",
+        "amount_minor": 31619
+      },
+      "status": "matched",
+      "value_date": "2026-04-04"
+    },
+    {
+      "activity_date": "2026-04-04",
+      "bank_references": [
+        "TRF9577229226"
+      ],
+      "breakdown": {
+        "charges": 2,
+        "disputes": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "1613",
+          "amount_minor": 1613
+        },
+        "gross": {
+          "amount": "44800",
+          "amount_minor": 44800
+        },
+        "ids": [
+          "ch_P4y6izT7v90pEQrXC1ow9CmK",
+          "ch_qU3FXKvZn45S32MvmqpXSZe4"
+        ],
+        "refunds": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "currency": "JPY",
+      "difference": {
+        "amount": "0",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "43187",
+        "amount_minor": 43187
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "43187",
+        "amount_minor": 43187
+      },
+      "status": "matched",
+      "value_date": "2026-04-06"
+    },
+    {
+      "activity_date": "2026-03-23",
+      "bank_references": [
+        "TRF1507711882"
+      ],
+      "breakdown": {
+        "charges": 4,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "25.46",
+          "amount_minor": 2546
+        },
+        "gross": {
+          "amount": "836.50",
+          "amount_minor": 83650
+        },
+        "ids": [
+          "ch_obQy4hFV12DEYFFkQ7uBFhbh",
+          "ch_9GQ8VfbLWrMvhWxHf1QCyE6a",
+          "ch_DKuQeyKVVC2j7Z4BD0SMAjoQ",
+          "ch_bQEgEEFnZNras8v1cY0mVkSw"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "811.04",
+        "amount_minor": 81104
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "811.04",
+        "amount_minor": 81104
+      },
+      "status": "matched",
+      "value_date": "2026-03-25"
+    },
+    {
+      "activity_date": "2026-03-24",
+      "bank_references": [
+        "TRF5094319690"
+      ],
+      "breakdown": {
+        "charges": 1,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "7.52",
+          "amount_minor": 752
+        },
+        "gross": {
+          "amount": "249.00",
+          "amount_minor": 24900
+        },
+        "ids": [
+          "ch_kLTfHNGdH4Sxq6cq5llyAfvu"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "241.48",
+        "amount_minor": 24148
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "241.48",
+        "amount_minor": 24148
+      },
+      "status": "matched",
+      "value_date": "2026-03-26"
+    },
+    {
+      "activity_date": "2026-03-25",
+      "bank_references": [
+        "TRF8351464107"
+      ],
+      "breakdown": {
+        "charges": 5,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "11.85",
+          "amount_minor": 1185
+        },
+        "gross": {
+          "amount": "357.00",
+          "amount_minor": 35700
+        },
+        "ids": [
+          "ch_ncLbgQkJ5Nr8da6RPkStjLCe",
+          "ch_mKXqMhi4Ft7t51k1n9DJkjbP",
+          "ch_srbHqjl4oAiPWSbedpQ03gJ5",
+          "ch_zQPYJV86JTP3zuDHcF7Aoi1F",
+          "ch_GxsC1mkLzkQL8YoYZN5cU5a1"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "345.15",
+        "amount_minor": 34515
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "345.15",
+        "amount_minor": 34515
+      },
+      "status": "matched",
+      "value_date": "2026-03-27"
+    },
+    {
+      "activity_date": "2026-03-26",
+      "bank_references": [
+        "TRF0611749031"
+      ],
+      "breakdown": {
+        "charges": 5,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "14.86",
+          "amount_minor": 1486
+        },
+        "gross": {
+          "amount": "460.99",
+          "amount_minor": 46099
+        },
+        "ids": [
+          "ch_0iURZEVhU28gMPKpa5FHYAPL",
+          "ch_A4q8yrNgME7JsSy9blEhLCQL",
+          "ch_FUCF67b4Q9ReQpClg8Z49NqZ",
+          "ch_VBLqsm9TnCJ46ZoGbKWeXsTV",
+          "ch_5H5Qusl6VS21FgqPoamwhDid"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "446.13",
+        "amount_minor": 44613
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "446.13",
+        "amount_minor": 44613
+      },
+      "status": "matched",
+      "value_date": "2026-03-28"
+    },
+    {
+      "activity_date": "2026-03-27",
+      "bank_references": [
+        "TRF3013736913"
+      ],
+      "breakdown": {
+        "charges": 6,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "48.23",
+          "amount_minor": 4823
+        },
+        "gross": {
+          "amount": "1601.00",
+          "amount_minor": 160100
+        },
+        "ids": [
+          "ch_MB6FtwatBf5VT4maGAT31grY",
+          "ch_28x2rNN5ReWg3Mw0GeByBaZG",
+          "ch_MZu7WPEbT3o7P7eNgwrZn8ho",
+          "ch_rvR1wbU3xA4hdWEtbA9VKQW9",
+          "ch_cf3YTVnyFJo30ZZirn94eFQp",
+          "ch_P0aFhfFGF1zHQphyho5x93aK"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1552.77",
+        "amount_minor": 155277
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1552.77",
+        "amount_minor": 155277
+      },
+      "status": "matched",
+      "value_date": "2026-03-29"
+    },
+    {
+      "activity_date": "2026-03-28",
+      "bank_references": [
+        "TRF7858824583"
+      ],
+      "breakdown": {
+        "charges": 4,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "37.33",
+          "amount_minor": 3733
+        },
+        "gross": {
+          "amount": "1246.00",
+          "amount_minor": 124600
+        },
+        "ids": [
+          "ch_sm6VGYBWUUkV5lyM49PDxHaX",
+          "ch_8gaq2XnlMGkwD0Fye1AwtWsH",
+          "ch_La1iVvwLTReNfK18igKwAFYw",
+          "ch_RxVUTdk56vkj1AQkrh3M3grA"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1208.67",
+        "amount_minor": 120867
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1208.67",
+        "amount_minor": 120867
+      },
+      "status": "matched",
+      "value_date": "2026-03-30"
+    },
+    {
+      "activity_date": "2026-03-29",
+      "bank_references": [
+        "TRF7074505876"
+      ],
+      "breakdown": {
+        "charges": 1,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "7.52",
+          "amount_minor": 752
+        },
+        "gross": {
+          "amount": "249.00",
+          "amount_minor": 24900
+        },
+        "ids": [
+          "ch_8dyh2xeiF0pvrC8zCKlNA8v2"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "241.48",
+        "amount_minor": 24148
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "241.48",
+        "amount_minor": 24148
+      },
+      "status": "matched",
+      "value_date": "2026-03-31"
+    },
+    {
+      "activity_date": "2026-03-30",
+      "bank_references": [
+        "TRF1745826265"
+      ],
+      "breakdown": {
+        "charges": 2,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "8.66",
+          "amount_minor": 866
+        },
+        "gross": {
+          "amount": "278.00",
+          "amount_minor": 27800
+        },
+        "ids": [
+          "ch_RhtjqlXzBNimqiWbJJSygoet",
+          "ch_7c30aSXst0YcpKwQipKZaHrD"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "269.34",
+        "amount_minor": 26934
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "269.34",
+        "amount_minor": 26934
+      },
+      "status": "matched",
+      "value_date": "2026-04-01"
+    },
+    {
+      "activity_date": "2026-03-31",
+      "bank_references": [
+        "TRF1113354487"
+      ],
+      "breakdown": {
+        "charges": 2,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "15.04",
+          "amount_minor": 1504
+        },
+        "gross": {
+          "amount": "498.00",
+          "amount_minor": 49800
+        },
+        "ids": [
+          "ch_rmzx9DeSWgFWrU5DA2iRJf8d",
+          "ch_EDB9WWHVZ1ZWPFDCloUGDgWr"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "482.96",
+        "amount_minor": 48296
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "482.96",
+        "amount_minor": 48296
+      },
+      "status": "matched",
+      "value_date": "2026-04-02"
+    },
+    {
+      "activity_date": "2026-04-01",
+      "bank_references": [
+        "TRF7197203343"
+      ],
+      "breakdown": {
+        "charges": 5,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "31.22",
+          "amount_minor": 3122
+        },
+        "gross": {
+          "amount": "1025.00",
+          "amount_minor": 102500
+        },
+        "ids": [
+          "ch_gJjCPx4RzJpukUhJY4Pvxzyj",
+          "ch_abqNYzgF9aMcrkY94aeeiMvC",
+          "ch_bFCl746psmoFpJnnr4ShmS9C",
+          "ch_0rEXs1pEGgYEgJrfjsN5VR2M",
+          "ch_53QWPi9lYHwXfLvpVTuW65ZC"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "993.78",
+        "amount_minor": 99378
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "993.78",
+        "amount_minor": 99378
+      },
+      "status": "matched",
+      "value_date": "2026-04-03"
+    },
+    {
+      "activity_date": "2026-04-02",
+      "bank_references": [],
+      "breakdown": {
+        "charges": 3,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "21.40",
+          "amount_minor": 2140
+        },
+        "gross": {
+          "amount": "707.00",
+          "amount_minor": 70700
+        },
+        "ids": [
+          "ch_gtoKUUud02V576VjRT15oBgw",
+          "ch_2G58K4Fb9liokU529dx0zajw",
+          "ch_4KP4pAXlE24EJDnBmaoallal"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": null,
+      "duplicate_references": [],
+      "expected": {
+        "amount": "685.60",
+        "amount_minor": 68560
+      },
+      "explained_by": null,
+      "received": null,
+      "status": "missing",
+      "value_date": "2026-04-04"
+    },
+    {
+      "activity_date": "2026-04-03",
+      "bank_references": [
+        "TRF2595321286"
+      ],
+      "breakdown": {
+        "charges": 4,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "10.38",
+          "amount_minor": 1038
+        },
+        "gross": {
+          "amount": "316.50",
+          "amount_minor": 31650
+        },
+        "ids": [
+          "ch_3Fl0cRfU7XWpm9H5LFb9ditG",
+          "ch_iuL3KzjwWy8jZqpBhbaq45UQ",
+          "ch_u1xKZBX4Xnv8Ynkdo6kVkTbq",
+          "ch_vYP89HVZfaFyneFpKNjHoWiM"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "306.12",
+        "amount_minor": 30612
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "306.12",
+        "amount_minor": 30612
+      },
+      "status": "matched",
+      "value_date": "2026-04-05"
+    },
+    {
+      "activity_date": "2026-04-04",
+      "bank_references": [
+        "TRF1322035078"
+      ],
+      "breakdown": {
+        "charges": 2,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "10.69",
+          "amount_minor": 1069
+        },
+        "gross": {
+          "amount": "348.00",
+          "amount_minor": 34800
+        },
+        "ids": [
+          "ch_0EVbkpDDbUS9GyM6yXDRUvxC",
+          "ch_CFo1MnC7VA9CbG9XM4zzgeE9"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "337.31",
+        "amount_minor": 33731
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "337.31",
+        "amount_minor": 33731
+      },
+      "status": "matched",
+      "value_date": "2026-04-06"
+    },
+    {
+      "activity_date": "2026-04-05",
+      "bank_references": [
+        "TRF7352454322"
+      ],
+      "breakdown": {
+        "charges": 9,
+        "disputes": {
+          "amount": "0.00",
+          "amount_minor": 0
+        },
+        "fees": {
+          "amount": "51.15",
+          "amount_minor": 5115
+        },
+        "gross": {
+          "amount": "1671.00",
+          "amount_minor": 167100
+        },
+        "ids": [
+          "ch_0tREyySRKjMeEL7tNQUfQVN6",
+          "ch_jleLzx1HWswjaa5XqicpCQgj",
+          "ch_q5wPUZhWbpF5XGBSWBx9T9X4",
+          "ch_ByptjF2eis1W6tZPfkLZ7mkZ",
+          "ch_DxQdj5YNRa3P7aWGuPVt2ayS",
+          "ch_VVT6h4itzlEnHg05q6c2XVHE",
+          "ch_GYtnj0nfxPolXXxL5oAEJyAG",
+          "ch_VkeksZxxGx4Uzo4tMrEejLWi",
+          "ch_c5Xexi8tS5BMUuxA0yhGgvFd"
+        ],
+        "refunds": {
+          "amount": "0.00",
+          "amount_minor": 0
+        }
+      },
+      "currency": "USD",
+      "difference": {
+        "amount": "0.00",
+        "amount_minor": 0
+      },
+      "duplicate_references": [],
+      "expected": {
+        "amount": "1619.85",
+        "amount_minor": 161985
+      },
+      "explained_by": null,
+      "received": {
+        "amount": "1619.85",
+        "amount_minor": 161985
+      },
+      "status": "matched",
+      "value_date": "2026-04-07"
+    }
+  ],
+  "period": {
+    "from": "2026-03-23",
+    "to": "2026-04-05"
+  },
+  "summary": {
+    "by_severity": {
+      "high": 7,
+      "low": 4,
+      "medium": 6
+    },
+    "discrepancies": 17,
+    "exposure": {
+      "EUR": {
+        "by_category": {
+          "book_correction": {
+            "amount": "423.00",
+            "amount_minor": 42300
+          },
+          "fee_recovery": {
+            "amount": "10.00",
+            "amount_minor": 1000
+          },
+          "owed_to_customer": {
+            "amount": "59.50",
+            "amount_minor": 5950
+          },
+          "under_dispute": {
+            "amount": "364.00",
+            "amount_minor": 36400
+          }
+        },
+        "cash_at_risk": {
+          "amount": "433.50",
+          "amount_minor": 43350
+        },
+        "total": {
+          "amount": "856.50",
+          "amount_minor": 85650
+        }
+      },
+      "GBP": {
+        "by_category": {
+          "book_correction": {
+            "amount": "85.00",
+            "amount_minor": 8500
+          },
+          "not_collected": {
+            "amount": "79.00",
+            "amount_minor": 7900
+          },
+          "owed_to_customer": {
+            "amount": "59.50",
+            "amount_minor": 5950
+          },
+          "unidentified_funds": {
+            "amount": "571.23",
+            "amount_minor": 57123
+          }
+        },
+        "cash_at_risk": {
+          "amount": "709.73",
+          "amount_minor": 70973
+        },
+        "total": {
+          "amount": "794.73",
+          "amount_minor": 79473
+        }
+      },
+      "JPY": {
+        "by_category": {},
+        "cash_at_risk": {
+          "amount": "0",
+          "amount_minor": 0
+        },
+        "total": {
+          "amount": "0",
+          "amount_minor": 0
+        }
+      },
+      "USD": {
+        "by_category": {
+          "not_collected": {
+            "amount": "149.00",
+            "amount_minor": 14900
+          },
+          "owed_to_customer": {
+            "amount": "45.00",
+            "amount_minor": 4500
+          },
+          "payout_not_received": {
+            "amount": "685.60",
+            "amount_minor": 68560
+          }
+        },
+        "cash_at_risk": {
+          "amount": "879.60",
+          "amount_minor": 87960
+        },
+        "total": {
+          "amount": "879.60",
+          "amount_minor": 87960
+        }
+      }
+    },
+    "payouts": {
+      "explained": 1,
+      "matched": 48,
+      "missing": 1
+    }
+  }
+}
