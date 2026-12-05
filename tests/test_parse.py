@@ -116,3 +116,18 @@ def test_events_file_with_blank_lines(tmp_path):
     path = tmp_path / "events.jsonl"
     path.write_text(json.dumps(raw) + "\n\n")
     assert [e.event_id for e in read_events(path)] == ["evt_1"]
+
+
+@pytest.mark.parametrize("value", ["false", "true", 0, None])
+def test_livemode_must_be_true_or_false(value):
+    raw = {"id": "evt_1", "type": "charge.failed", "created": 1, "livemode": value}
+    with pytest.raises(ValueError, match=r"evt_1.*livemode"):
+        parse_event(raw)
+
+
+def test_a_line_that_is_not_an_event_is_named(tmp_path):
+    good = {"id": "evt_1", "type": "charge.failed", "created": 1, "data": {"object": {}}}
+    path = tmp_path / "events.jsonl"
+    path.write_text(json.dumps(good) + "\n[1, 2]\n")
+    with pytest.raises(ValueError, match=r"events\.jsonl line 2"):
+        read_events(path)

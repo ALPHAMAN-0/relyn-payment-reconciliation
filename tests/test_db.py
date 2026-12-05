@@ -4,6 +4,9 @@ These need a database: set DATABASE_URL, or run `make test-all` to run them in D
 Each test gets a throwaway schema (see conftest.py), so they never touch the app's tables.
 """
 
+from urllib.parse import quote
+
+import psycopg
 import pytest
 
 from recon import db
@@ -75,3 +78,20 @@ def test_recon_run_through_the_database_twice_gives_identical_files(
         assert first.read_bytes() == second.read_bytes()
     with db.connect(database_url) as connection:
         assert db.counts(connection) == FACTS
+
+
+def test_only_one_run_at_a_time(database_url):
+    with db.connect(database_url) as first, db.connect(database_url) as second:
+        second.execute("SET lock_timeout = '200ms'")
+        lock_held = pytest.raises(psycopg.errors.LockNotAvailable)
+        with db.exclusive_run(first), lock_held, db.exclusive_run(second):
+            pass
+        with db.exclusive_run(second):  # free again once the first run has ended
+            pass
+
+
+def test_recon_run_waits_for_a_run_in_progress(database_url, data_dir, tmp_path, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", database_url + quote(" -c lock_timeout=200ms"))
+    with db.connect(database_url) as other, db.exclusive_run(other):
+        assert main(["run", "--data", str(data_dir), "--out", str(tmp_path)]) == 1
+    assert not (tmp_path / "report.json").exists()

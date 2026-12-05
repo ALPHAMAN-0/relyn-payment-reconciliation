@@ -195,3 +195,54 @@ def test_order_statuses_are_written_as_words():
     text = " ".join(found["refund_not_at_processor:ORD-1"].evidence)
     assert "'partially refunded'" in text
     assert "partially_refunded" not in text
+
+
+# --- refunds that already returned money taken beyond the order -----------------------------
+# A refund the books do not record is taken to return the extra charge first, then an
+# overcharge; only what is left is a refund missing from the books.
+
+
+def _charged_twice(*refunds):
+    return [charge("evt_1", "ch_1", pi="pi_1"), charge("evt_2", "ch_2", pi="pi_dup"), *refunds]
+
+
+def test_duplicate_charge_refunded_at_the_processor_is_clean():
+    events = _charged_twice(refund("evt_3", "re_1", amount=10000, charge_id="ch_2", pi="pi_dup"))
+    assert findings([order()], events) == {}
+
+
+def test_duplicate_charge_partly_refunded_reports_what_is_still_owed():
+    events = _charged_twice(refund("evt_3", "re_1", amount=4000, charge_id="ch_2", pi="pi_dup"))
+    found = findings([order()], events)
+    assert set(found) == {"duplicate_charge:ORD-1"}
+    f = found["duplicate_charge:ORD-1"]
+    assert f.exposure == (Exposure("EUR", "owed_to_customer", 6000),)
+    assert any("already refunded EUR 40.00" in line for line in f.evidence)
+
+
+def test_refund_beyond_the_extra_charge_is_still_missing_from_the_books():
+    events = _charged_twice(
+        refund("evt_3", "re_1", amount=10000, charge_id="ch_2", pi="pi_dup"),
+        refund("evt_4", "re_2", amount=3000, charge_id="ch_1", at="2026-03-25 12:00"),
+    )
+    found = findings([order()], events)
+    assert set(found) == {"refund_not_in_books:ORD-1"}
+    assert found["refund_not_in_books:ORD-1"].amount == 3000
+
+
+def test_overcharge_refunded_at_the_processor_is_clean():
+    events = [
+        charge(amount=29400, currency="usd"),
+        refund(amount=4500, charge_amount=29400, currency="usd"),
+    ]
+    assert findings([order(amount=24900, currency="USD")], events) == {}
+
+
+def test_cancelled_order_charged_twice_is_one_finding_for_both_charges():
+    found = findings([order(status="cancelled")], _charged_twice())
+    assert set(found) == {"payment_on_cancelled_order:ORD-1"}
+    assert found["payment_on_cancelled_order:ORD-1"].amount == 20000
+
+
+def test_cancelled_order_refunded_at_the_processor_but_not_in_the_books_is_clean():
+    assert findings([order(status="cancelled")], [charge(), refund(amount=10000)]) == {}

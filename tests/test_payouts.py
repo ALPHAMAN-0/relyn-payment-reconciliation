@@ -226,3 +226,44 @@ def test_a_repeated_bank_line_is_said_to_appear_twice():
     lines = [bank_line("2026-03-25", 9825), bank_line("2026-03-25", 9825, occurrence=2)]
     (f,) = payout_findings(match_payouts(_one_day(), lines, S), S)
     assert "appears twice" in f.evidence[0]
+
+
+# --- days when refunds outweigh sales ---------------------------------------------------------
+
+
+def _refund_only_day():
+    """A charge on 23 March is refunded on 27 March, a day with no other EUR activity."""
+    return build_ledger(
+        [
+            charge("e1", "ch_1", amount=10000, fee=175, at="2026-03-23 09:00"),
+            refund("e2", "re_1", amount=3000, at="2026-03-27 09:00"),
+        ]
+    )
+
+
+def test_a_day_of_refunds_only_expects_a_debit():
+    (debit,) = [p for p in expected_payouts(_refund_only_day(), S) if p.amount < 0]
+    assert (debit.activity_date, debit.value_date, debit.amount) == (
+        date(2026, 3, 27),
+        date(2026, 3, 29),
+        -3000,
+    )
+
+
+def test_a_missing_debit_is_not_reported_as_a_missing_payout():
+    bank = [bank_line("2026-03-25", 9825)]  # the 23 March payout arrived; no debit on 29 March
+    matches = match_payouts(expected_payouts(_refund_only_day(), S), bank, S)
+    (f,) = payout_findings(matches, S)
+    assert (f.id, f.amount) == ("debit_missing:EUR:2026-03-27", 3000)
+    assert f.exposure == (Exposure("EUR", "book_correction", 3000),)
+
+
+def test_a_day_that_nets_to_zero_expects_no_payout():
+    ledger = build_ledger(
+        [
+            charge("e1", "ch_1", amount=10000, fee=175, at="2026-03-23 09:00"),
+            charge("e2", "ch_2", pi="pi_2", amount=5000, fee=100, at="2026-03-24 09:00"),
+            refund("e3", "re_1", amount=4900, at="2026-03-24 10:00"),
+        ]
+    )
+    assert [p.activity_date for p in expected_payouts(ledger, S)] == [date(2026, 3, 23)]

@@ -64,3 +64,17 @@ def test_committed_reports_are_what_the_code_produces(exports):
     report = reconcile(*exports, S)
     assert (ROOT / "report.json").read_text(encoding="utf-8") == to_json(report, S)
     assert (ROOT / "REPORT.md").read_text(encoding="utf-8") == to_markdown(report, S)
+
+
+def test_a_malformed_event_stops_the_run_and_names_it(tmp_path, data_dir, caplog):
+    events = tmp_path / "events.jsonl"
+    bad = {"id": "evt_bad", "type": "charge.refunded", "created": 1774260000, "livemode": True}
+    events.write_text(json.dumps(bad | {"data": {"object": {"id": "ch_1"}}}) + "\n")
+    with caplog.at_level(logging.ERROR):
+        code = run(
+            *("--data", str(data_dir), "--out", str(tmp_path / "out"), "--no-db"),
+            *("--events", str(events)),
+        )
+    assert code == 1
+    assert "evt_bad" in caplog.text
+    assert not (tmp_path / "out" / "report.json").exists()

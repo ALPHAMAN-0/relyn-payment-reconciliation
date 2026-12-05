@@ -1,3 +1,5 @@
+import pytest
+
 from recon.ledger import build_ledger, link
 from recon.parse import read_events
 from tests.factories import charge, dispute, order, refund
@@ -90,3 +92,10 @@ def test_real_events_reduce_to_unique_activity(data_dir):
     assert sum(c.succeeded for c in ledger.charges) == 377
     assert sum(not c.succeeded for c in ledger.charges) == 32
     assert (len(ledger.refunds), len(ledger.disputes), len(ledger.ignored)) == (14, 1, 0)
+
+
+def test_a_malformed_event_is_named_with_its_missing_field():
+    broken = refund()
+    del broken.raw["data"]["object"]["refund"]
+    with pytest.raises(ValueError, match=r"evt_r1 \(charge\.refunded\).*'refund'"):
+        build_ledger([broken])
