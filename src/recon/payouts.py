@@ -32,12 +32,16 @@ class ExpectedPayout:
     disputes: tuple[str, ...] = ()
 
 
+# How a day's expected payout compares with the bank statement, best outcome first.
+PAYOUT_STATUSES = ("matched", "explained", "amount_mismatch", "missing", "unexpected")
+
+
 @dataclass(frozen=True)
 class PayoutMatch:
     currency: str
     activity_date: date
     value_date: date
-    status: str  # matched | missing | amount_mismatch | explained | unexpected
+    status: str  # one of PAYOUT_STATUSES
     expected: int | None  # None: the bank line has no processor activity behind it
     bank_amount: int | None  # None: nothing arrived
     references: tuple[str, ...] = ()

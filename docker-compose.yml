@@ -1,5 +1,5 @@
 # `docker compose up` runs PostgreSQL, then the reconcile job, which writes REPORT.md and
-# report.json into this folder.
+# report.json into this folder, then the API on http://127.0.0.1:8000 (docs at /docs).
 name: harbourline-recon
 
 x-hardening: &hardening
@@ -42,6 +42,20 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  api:
+    build:
+      context: .
+      target: runtime
+    command: ["uvicorn", "recon.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://recon@db:5432/recon
+    ports:
+      - "127.0.0.1:8000:8000"  # this machine only
+    <<: *hardening
+    depends_on:
+      reconcile:
+        condition: service_completed_successfully
 
   tests:
     profiles: [test]

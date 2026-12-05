@@ -5,7 +5,7 @@
 help: ## list the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
 
-run: ## everything: PostgreSQL, then the reconcile job
+run: ## everything: PostgreSQL, the reconcile job, then the API on http://127.0.0.1:8000
 	docker compose up --build
 
 report: ## reconcile once through PostgreSQL; rewrites REPORT.md and report.json
