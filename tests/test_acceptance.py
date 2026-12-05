@@ -164,7 +164,5 @@ def test_clean_payout_matches(report, currency, day, why):
 
 def _payout(report, currency, day):
     return next(
-        p
-        for p in report.payouts
-        if p.currency == currency and p.activity_date.isoformat() == day
+        p for p in report.payouts if p.currency == currency and p.activity_date.isoformat() == day
     )
