@@ -1,16 +1,10 @@
 """PostgreSQL: idempotent ingestion, the same report as the files, replaceable results.
 
 These need a database: set DATABASE_URL, or run `make test-all` to run them in Docker.
-Each test gets a throwaway schema, so they never touch the app's own tables.
+Each test gets a throwaway schema (see conftest.py), so they never touch the app's tables.
 """
 
-import os
-from urllib.parse import quote
-from uuid import uuid4
-
-import psycopg
 import pytest
-from psycopg import sql
 
 from recon import db
 from recon.cli import main
@@ -22,22 +16,6 @@ from tests.factories import order
 pytestmark = pytest.mark.db
 
 FACTS = {"orders": 420, "processor_events": 424, "bank_lines": 50}
-
-
-@pytest.fixture
-def database_url():
-    """DATABASE_URL pointed at a fresh schema that is dropped afterwards."""
-    url = os.environ.get("DATABASE_URL")
-    if not url:
-        pytest.skip("DATABASE_URL is not set")
-    schema = f"test_{uuid4().hex[:12]}"
-    with psycopg.connect(url, autocommit=True) as admin:
-        admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
-        try:
-            separator = "&" if "?" in url else "?"
-            yield f"{url}{separator}options={quote(f'-c search_path={schema}')}"
-        finally:
-            admin.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
 
 
 @pytest.fixture
