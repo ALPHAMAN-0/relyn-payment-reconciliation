@@ -1,8 +1,8 @@
 """`recon run`: read the three exports, reconcile them, write report.json and REPORT.md.
 
 With DATABASE_URL set, the facts are stored in PostgreSQL first (idempotent), the report is
-built from what the database holds, and the results are saved for the API. With --no-db,
-everything happens in memory and gives the same files.
+built from what the database holds, and the results are saved for the API, all in one
+transaction. With --no-db, everything happens in memory and gives the same files.
 """
 
 import argparse
@@ -69,9 +69,12 @@ def run(
     if database_url:
         with db.connect(database_url) as conn, db.exclusive_run(conn):
             db.apply_schema(conn)
-            db.ingest(conn, orders, events, bank)
-            report = reconcile(*db.load_facts(conn), s)
-            db.save_results(conn, report, s)
+            # Facts, report and results commit together: a run that stops stores nothing,
+            # so one bad event cannot stay behind and stop every later run.
+            with conn.transaction():
+                db.ingest(conn, orders, events, bank)
+                report = reconcile(*db.load_facts(conn), s)
+                db.save_results(conn, report, s)
             log.info("Database now holds %s.", db.counts(conn))
     else:
         report = reconcile(orders, events, bank, s)
