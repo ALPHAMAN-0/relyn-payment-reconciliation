@@ -205,6 +205,7 @@ def payout_findings(matches: Iterable[PayoutMatch], s: Settings) -> list[Finding
                         f"The bank statement has no {cur} line dated {day(m.value_date)}.",
                     ],
                     _activity_refs(m),
+                    label=f"{cur} payout for {day(m.activity_date)}",
                 )
             )
         elif m.status == "amount_mismatch" and m.expected is not None:
@@ -223,6 +224,7 @@ def payout_findings(matches: Iterable[PayoutMatch], s: Settings) -> list[Finding
                     ],
                     [*m.references, *_activity_refs(m)],
                     category="payout_not_received" if short else "unidentified_funds",
+                    label=f"{cur} payout for {day(m.activity_date)}",
                 )
             )
         elif m.status == "unexpected":
@@ -239,6 +241,7 @@ def payout_findings(matches: Iterable[PayoutMatch], s: Settings) -> list[Finding
                             f"{day(m.activity_date)} to explain it."
                         ],
                         [ref],
+                        label=f"Bank line {ref} on {day(m.value_date)}",
                     )
                 )
         for ref in dict.fromkeys(m.duplicate_references):
@@ -253,7 +256,15 @@ def payout_findings(matches: Iterable[PayoutMatch], s: Settings) -> list[Finding
                     f"{day(m.activity_date)}), and the first line matches it to the cent."
                 )
             found.append(
-                new_finding("duplicate_bank_line", ref, cur, m.bank_amount or 0, evidence, [ref])
+                new_finding(
+                    "duplicate_bank_line",
+                    ref,
+                    cur,
+                    m.bank_amount or 0,
+                    evidence,
+                    [ref],
+                    label=f"Bank line {ref} on {day(m.value_date)}",
+                )
             )
     return found
 

@@ -224,6 +224,7 @@ def check_refund_events(a: OrderActivity, s: Settings) -> list[Finding]:
                 evidence,
                 [charge_id, *(r.refund_id for r in refunds)],
                 order_id=a.order.order_id,
+                label=f"Charge {charge_id} on order {a.order.order_id}",
             )
         )
     return found
@@ -276,6 +277,7 @@ def check_fees(charges: Iterable[Charge], owner: Mapping[str, str], s: Settings)
         if c.fee == expected:
             continue
         rule = s.fees[c.currency]
+        oid = owner.get(c.charge_id)
         evidence = [
             _charge_line(c, s),
             f"Fee taken: {fmt(c.fee, c.currency, s)}. The contract ({rule.percent}% + "
@@ -289,7 +291,8 @@ def check_fees(charges: Iterable[Charge], owner: Mapping[str, str], s: Settings)
                 abs(c.fee - expected),
                 evidence,
                 [c.charge_id, c.payment_intent],
-                order_id=owner.get(c.charge_id),
+                order_id=oid,
+                label=f"Charge {c.charge_id}" + (f" on order {oid}" if oid else ""),
             )
         )
     return found
@@ -318,6 +321,7 @@ def check_unmatched(u: Unmatched, s: Settings) -> list[Finding]:
                 c.amount,
                 evidence,
                 [c.charge_id, c.payment_intent, c.order_ref],
+                label=f"Charge {c.charge_id}",
             )
         )
     for r in u.refunds:
@@ -333,6 +337,7 @@ def check_unmatched(u: Unmatched, s: Settings) -> list[Finding]:
                 r.amount,
                 evidence,
                 [r.refund_id, r.charge_id, r.payment_intent, r.order_ref],
+                label=f"Refund {r.refund_id}",
             )
         )
     for d in u.disputes:
@@ -348,6 +353,7 @@ def check_unmatched(u: Unmatched, s: Settings) -> list[Finding]:
                 d.amount + d.fee,
                 evidence,
                 [d.dispute_id, d.charge_id, d.payment_intent, d.order_ref],
+                label=f"Dispute {d.dispute_id}",
             )
         )
     return found

@@ -39,17 +39,26 @@ def to_major(minor: int, currency: str, s: Settings) -> str:
     return f"{Decimal(minor).scaleb(-exp):.{exp}f}"
 
 
+def number(minor: int, currency: str, s: Settings) -> str:
+    """311865 EUR -> '3,118.65': for tables that already name the currency."""
+    exp = exponent(currency, s)
+    return f"{Decimal(minor).scaleb(-exp):,.{exp}f}"
+
+
 def fmt(minor: int, currency: str, s: Settings) -> str:
     """311865 EUR -> 'EUR 3,118.65': for people."""
-    exp = exponent(currency, s)
-    return f"{currency} {Decimal(minor).scaleb(-exp):,.{exp}f}"
+    return f"{currency} {number(minor, currency, s)}"
 
 
-def contract_fee(amount: int, currency: str, s: Settings) -> int:
-    """Contracted fee for a successful charge of `amount` minor units, rounded half-up."""
+def exact_fee(amount: int, currency: str, s: Settings) -> Decimal:
+    """The contracted fee before rounding, in minor units: 8500 EUR -> Decimal('152.5')."""
     try:
         rule = s.fees[currency]
     except KeyError:
         raise ValueError(f"no fee contract for currency: {currency!r}") from None
-    fee = Decimal(amount) * rule.percent / 100 + rule.fixed.scaleb(exponent(currency, s))
-    return int(fee.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    return Decimal(amount) * rule.percent / 100 + rule.fixed.scaleb(exponent(currency, s))
+
+
+def contract_fee(amount: int, currency: str, s: Settings) -> int:
+    """Contracted fee for a successful charge of `amount` minor units, rounded half-up."""
+    return int(exact_fee(amount, currency, s).quantize(Decimal(1), rounding=ROUND_HALF_UP))

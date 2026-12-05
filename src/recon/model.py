@@ -112,6 +112,7 @@ class Finding:
     refs: tuple[str, ...]  # every id involved, so the finance team can look each one up
     order_id: str | None = None
     related: tuple[str, ...] = ()
+    label: str = ""  # how a person names it: "Order ORD-100008", "USD payout for 2 Apr 2026"
 
     @property
     def id(self) -> str:
