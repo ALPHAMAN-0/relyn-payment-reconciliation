@@ -1,0 +1,18 @@
+# Keep the build context to what the images need. Never send secrets or local state.
+.git
+.venv
+.claude
+.idea
+.vscode
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+.coverage.*
+htmlcov
+.env
+.env.*
+*.pem
+*.key
+docs

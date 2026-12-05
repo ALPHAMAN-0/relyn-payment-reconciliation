@@ -1,0 +1,59 @@
+# `docker compose up` runs PostgreSQL, then the reconcile job, which writes REPORT.md and
+# report.json into this folder.
+name: harbourline-recon
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: recon
+      POSTGRES_DB: recon
+      # Local demo: no password, and no port published to the host, so only the
+      # containers of this project can reach the database. Nothing secret is stored.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recon -d recon"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  reconcile:
+    build:
+      context: .
+      target: runtime
+    command: ["recon", "run", "--data", "/data", "--out", "/out"]
+    environment:
+      DATABASE_URL: postgresql://recon@db:5432/recon
+    # Writes the two reports into this folder. On Linux, set HOST_UID/HOST_GID to your
+    # `id -u`/`id -g` if they are not 1000.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./data:/data:ro
+      - ./:/out
+    <<: *hardening
+    depends_on:
+      db:
+        condition: service_healthy
+
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    environment:
+      DATABASE_URL: postgresql://recon@db:5432/recon
+    <<: *hardening
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
