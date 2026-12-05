@@ -48,11 +48,16 @@ def parse_order(row: Mapping[str, str], s: Settings) -> Order:
 
 
 def parse_event(raw: Mapping[str, Any]) -> Event:
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"expected a JSON object, got {type(raw).__name__}")
+    live = raw.get("livemode", True)
+    if not isinstance(live, bool):  # the text "false" must not count as live
+        raise ValueError(f"event {raw.get('id')}: livemode must be true or false, not {live!r}")
     return Event(
         event_id=raw["id"],
         type=raw["type"],
         created=datetime.fromtimestamp(raw["created"], UTC),
-        livemode=bool(raw.get("livemode", True)),
+        livemode=live,
         raw=dict(raw),
     )
 
@@ -70,8 +75,18 @@ def read_orders(path: Path, s: Settings) -> list[Order]:
 
 def read_events(path: Path) -> list[Event]:
     """All events in the order received, duplicates included: ledger.py deduplicates."""
+    events = []
     with path.open(encoding="utf-8") as f:
-        return [parse_event(json.loads(line)) for line in f if line.strip()]
+        for number, line in enumerate(f, start=1):
+            if not line.strip():
+                continue
+            try:
+                events.append(parse_event(json.loads(line)))
+            except KeyError as error:
+                raise ValueError(f"{path.name} line {number}: no field {error}") from error
+            except (TypeError, ValueError) as error:
+                raise ValueError(f"{path.name} line {number}: {error}") from error
+    return events
 
 
 def read_bank_lines(path: Path, s: Settings) -> list[BankLine]:

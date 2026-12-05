@@ -86,7 +86,11 @@ class _Day:
 
 
 def expected_payouts(ledger: Ledger, s: Settings) -> list[ExpectedPayout]:
-    """One payout per (currency, payout day), using the fees the processor actually took."""
+    """One payout per (currency, payout day), using the fees the processor actually took.
+
+    A day whose refunds and disputes outweigh its sales expects a debit (a negative payout).
+    A day that nets to exactly zero has nothing to pay out, so it expects no bank line.
+    """
     days: dict[tuple[str, date], _Day] = defaultdict(_Day)
     for c in ledger.charges:
         if c.succeeded:
@@ -102,7 +106,7 @@ def expected_payouts(ledger: Ledger, s: Settings) -> list[ExpectedPayout]:
         d = days[(x.currency, activity_date(x.created, s))]
         d.disputed += x.amount + x.fee
         d.disputes.append(x.dispute_id)
-    return [
+    payouts = [
         ExpectedPayout(
             currency=currency,
             activity_date=when,
@@ -118,6 +122,7 @@ def expected_payouts(ledger: Ledger, s: Settings) -> list[ExpectedPayout]:
         )
         for (currency, when), d in sorted(days.items())
     ]
+    return [p for p in payouts if p.amount != 0]
 
 
 def match_payouts(
@@ -197,7 +202,24 @@ def payout_findings(matches: Iterable[PayoutMatch], s: Settings) -> list[Finding
     found = []
     for m in matches:
         cur = m.currency
-        if m.status == "missing" and m.expected is not None:
+        if m.status == "missing" and m.expected is not None and m.expected < 0:
+            found.append(
+                new_finding(
+                    "debit_missing",
+                    m.key,
+                    cur,
+                    -m.expected,
+                    [
+                        _expected_line(m, s),
+                        f"Refunds and disputes outweighed sales, so the processor should have "
+                        f"taken {fmt(-m.expected, cur, s)} back from the bank on "
+                        f"{day(m.value_date)}. The statement has no {cur} debit that day.",
+                    ],
+                    _activity_refs(m),
+                    label=f"{cur} debit for {day(m.activity_date)}",
+                )
+            )
+        elif m.status == "missing" and m.expected is not None:
             found.append(
                 new_finding(
                     "payout_missing",
@@ -359,10 +381,12 @@ def _expected_line(m: PayoutMatch, s: Settings) -> str:
     p, cur = m.payout, m.currency
     if p is None:
         return ""
-    parts = [
-        f"{count(len(p.charges), 'charge')} for {fmt(p.gross, cur, s)}",
-        f"minus {fmt(p.fees, cur, s)} in fees",
-    ]
+    parts = []
+    if p.charges:
+        parts += [
+            f"{count(len(p.charges), 'charge')} for {fmt(p.gross, cur, s)}",
+            f"minus {fmt(p.fees, cur, s)} in fees",
+        ]
     if p.refunds:
         parts.append(f"minus {count(len(p.refunds), 'refund')} for {fmt(p.refunded, cur, s)}")
     if p.disputes:

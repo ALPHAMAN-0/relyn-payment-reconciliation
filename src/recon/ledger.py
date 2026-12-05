@@ -78,19 +78,26 @@ def build_ledger(events: Iterable[Event]) -> Ledger:
     disputes: dict[str, Dispute] = {}
     ignored: list[Event] = []
     for event in sorted(unique.values(), key=lambda e: (e.created, e.event_id)):
-        if not event.livemode:
-            ignored.append(event)
-        elif event.type in ("charge.succeeded", "charge.failed"):
-            charge = _charge(event)
-            charges[charge.charge_id] = charge  # the latest status of a charge wins
-        elif event.type == "charge.refunded":
-            refund = _refund(event)
-            refunds.setdefault(refund.refund_id, refund)
-        elif event.type == "charge.dispute.created":
-            dispute = _dispute(event)
-            disputes.setdefault(dispute.dispute_id, dispute)
-        else:
-            ignored.append(event)
+        try:
+            if not event.livemode:
+                ignored.append(event)
+            elif event.type in ("charge.succeeded", "charge.failed"):
+                charge = _charge(event)
+                charges[charge.charge_id] = charge  # the latest status of a charge wins
+            elif event.type == "charge.refunded":
+                refund = _refund(event)
+                refunds.setdefault(refund.refund_id, refund)
+            elif event.type == "charge.dispute.created":
+                dispute = _dispute(event)
+                disputes.setdefault(dispute.dispute_id, dispute)
+            else:
+                ignored.append(event)
+        except KeyError as error:
+            raise ValueError(
+                f"event {event.event_id} ({event.type}) has no field {error}"
+            ) from error
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"event {event.event_id} ({event.type}): {error}") from error
     return Ledger(
         charges=tuple(charges.values()),
         refunds=tuple(refunds.values()),

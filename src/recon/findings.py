@@ -181,6 +181,15 @@ TYPES: dict[str, FindingType] = {
         action="Ask the processor what this payout covers before treating it as income.",
     ),
     # Low: small amounts, or paperwork with no money missing.
+    "debit_missing": FindingType(
+        title="Refunds outweighed sales, but the processor's debit is not on the statement",
+        severity="low",
+        category="book_correction",
+        todo="Ask the processor how it will take this back",
+        action="Refunds and disputes that day were larger than sales, so Harbourline owes the "
+        "processor the difference. Ask whether it will debit the bank or deduct it from a later "
+        "payout, and expect the balance to drop by this amount. Nothing has been lost.",
+    ),
     "refund_event_missing": FindingType(
         title="Refund made, but its notification never reached our system",
         severity="low",

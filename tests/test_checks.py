@@ -246,3 +246,10 @@ def test_cancelled_order_charged_twice_is_one_finding_for_both_charges():
 
 def test_cancelled_order_refunded_at_the_processor_but_not_in_the_books_is_clean():
     assert findings([order(status="cancelled")], [charge(), refund(amount=10000)]) == {}
+
+
+def test_cancelled_order_the_books_call_refunded_but_the_processor_did_not_is_one_finding():
+    found = findings([order(status="cancelled", refunded=10000)], [charge()])
+    assert set(found) == {"payment_on_cancelled_order:ORD-1"}
+    evidence = found["payment_on_cancelled_order:ORD-1"].evidence
+    assert "The books record EUR 100.00 refunded." in evidence

@@ -6,7 +6,8 @@ reference, currency, amount and occurrence. Results are replaced as a whole. No 
 SQL is short enough to read in one go.
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from importlib.resources import files
 from typing import Any
 
@@ -57,6 +58,20 @@ INSERT_BANK_LINE = """
 def connect(url: str) -> Connection:
     """Autocommit; every write below wraps itself in a transaction."""
     return psycopg.connect(url, autocommit=True)
+
+
+@contextmanager
+def exclusive_run(conn: Connection) -> Iterator[None]:
+    """One `recon run` at a time: a second run waits until the first has saved its results.
+
+    Facts are safe to store concurrently, but two runs saving results at once would mix them.
+    """
+    conn.execute("SELECT pg_advisory_lock(hashtext('recon run'))")
+    try:
+        yield
+    finally:
+        if not conn.closed:
+            conn.execute("SELECT pg_advisory_unlock(hashtext('recon run'))")
 
 
 def apply_schema(conn: Connection) -> None:

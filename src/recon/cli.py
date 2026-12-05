@@ -67,7 +67,7 @@ def run(
         len(bank),
     )
     if database_url:
-        with db.connect(database_url) as conn:
+        with db.connect(database_url) as conn, db.exclusive_run(conn):
             db.apply_schema(conn)
             db.ingest(conn, orders, events, bank)
             report = reconcile(*db.load_facts(conn), s)

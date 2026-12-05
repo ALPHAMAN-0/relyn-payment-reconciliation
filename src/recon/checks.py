@@ -32,6 +32,8 @@ def check_status(a: OrderActivity, s: Settings) -> list[Finding]:
             *(_charge_line(c, s) for c in paid),
             "The processor shows no refund." if not a.refunds else _refunded_line(a.refunds, s),
         ]
+        if o.refunded:
+            evidence.append(f"The books record {fmt(o.refunded, o.currency, s)} refunded.")
         return [
             new_finding(
                 f"payment_on_{o.status}_order",
@@ -68,12 +70,16 @@ def check_status(a: OrderActivity, s: Settings) -> list[Finding]:
 
 
 def check_duplicate_charge(a: OrderActivity, s: Settings) -> list[Finding]:
-    """More than one successful charge for one order."""
+    """More than one successful charge for an order the books call paid."""
     o, paid = a.order, a.succeeded
-    if len(paid) < 2:
-        return []
+    if o.status not in PAID_STATUSES or len(paid) < 2:
+        return []  # an unpaid order's charges are all reported by check_status
     first = _main_charge(o, paid)
     extras = [c for c in paid if c is not first]
+    extra = sum(c.amount for c in extras)
+    returned = min(extra, _unrecorded_refunds(a))
+    if returned == extra:
+        return []  # the extra charge has already been refunded
     evidence = [
         f"The order expects one payment of {fmt(o.amount, o.currency, s)}; "
         f"the processor took {len(paid)}.",
@@ -81,12 +87,14 @@ def check_duplicate_charge(a: OrderActivity, s: Settings) -> list[Finding]:
         f"The order's own payment reference is {o.payment_ref}, "
         f"so the extra charge is {', '.join(c.charge_id for c in extras)}.",
     ]
+    if returned:
+        evidence.append(f"The processor has already refunded {fmt(returned, o.currency, s)} of it.")
     return [
         new_finding(
             "duplicate_charge",
             o.order_id,
             extras[0].currency,
-            sum(c.amount for c in extras),
+            extra - returned,
             evidence,
             [o.payment_ref, *(x for c in extras for x in (c.charge_id, c.payment_intent))],
             order_id=o.order_id,
@@ -95,10 +103,10 @@ def check_duplicate_charge(a: OrderActivity, s: Settings) -> list[Finding]:
 
 
 def check_amount(a: OrderActivity, s: Settings) -> list[Finding]:
-    """The charge differs from the order in currency or in amount."""
+    """The charge differs from the order in currency or in amount (orders the books call paid)."""
     o, paid = a.order, a.succeeded
-    if not paid:
-        return []
+    if o.status not in PAID_STATUSES or not paid:
+        return []  # an unpaid order's charges are all reported by check_status
     c = _main_charge(o, paid)
     order_line = f"The order is for {fmt(o.amount, o.currency, s)}."
     refs = [o.payment_ref, c.charge_id]
@@ -126,18 +134,27 @@ def check_amount(a: OrderActivity, s: Settings) -> list[Finding]:
         ]
     if c.amount != o.amount:
         diff = c.amount - o.amount
+        # Refunds the books do not record go to an extra charge first, then to the overcharge.
+        returned = min(diff, max(0, _unrecorded_refunds(a) - _excess(a)[0])) if diff > 0 else 0
+        if diff > 0 and returned == diff:
+            return []  # the overcharge has already been refunded
         verdict = "overcharged" if diff > 0 else "undercharged"
         evidence = [
             order_line,
             _charge_line(c, s),
             f"The customer was {verdict} by {fmt(abs(diff), o.currency, s)}.",
         ]
+        if returned:
+            evidence.append(
+                f"The processor has already refunded {fmt(returned, o.currency, s)} of the "
+                "difference."
+            )
         return [
             new_finding(
                 "amount_mismatch",
                 o.order_id,
                 o.currency,
-                abs(diff),
+                abs(diff) - returned,
                 evidence,
                 refs,
                 order_id=o.order_id,
@@ -150,6 +167,8 @@ def check_amount(a: OrderActivity, s: Settings) -> list[Finding]:
 def check_refunds(a: OrderActivity, s: Settings) -> list[Finding]:
     """The books and the processor disagree on how much was refunded."""
     o = a.order
+    if o.status in UNPAID_STATUSES and a.succeeded:
+        return []  # check_status accounts for every charge and refund of an unpaid order
     at_processor = a.processor_refunded()
     if at_processor == o.refunded:
         return []
@@ -159,6 +178,11 @@ def check_refunds(a: OrderActivity, s: Settings) -> list[Finding]:
     )
     charge_ids = [c.charge_id for c in a.charges] + [r.charge_id for r in a.refunds]
     if at_processor > o.refunded:
+        unrecorded = at_processor - o.refunded
+        returned = min(unrecorded, sum(_excess(a)))
+        missing = unrecorded - returned
+        if not missing:
+            return []  # those refunds only returned money charged beyond the order total
         evidence = [
             *(
                 f"Refund {r.refund_id} for {fmt(r.amount, r.currency, s)} at {when(r.created)}."
@@ -166,14 +190,19 @@ def check_refunds(a: OrderActivity, s: Settings) -> list[Finding]:
             ),
             books,
         ]
-        if at_processor >= o.amount and o.status != "refunded":
+        if returned:
+            evidence.append(
+                f"{fmt(returned, o.currency, s)} of these refunds returned money charged beyond "
+                f"the order total, so {fmt(missing, o.currency, s)} is missing from the books."
+            )
+        if o.refunded + missing >= o.amount and o.status != "refunded":
             evidence.append("The order was refunded in full, so it should say 'refunded'.")
         return [
             new_finding(
                 "refund_not_in_books",
                 o.order_id,
                 o.currency,
-                at_processor - o.refunded,
+                missing,
                 evidence,
                 [o.payment_ref, *(r.refund_id for r in a.refunds), *charge_ids],
                 order_id=o.order_id,
@@ -375,6 +404,26 @@ def find_order_discrepancies(orders: Iterable[Order], ledger: Ledger, s: Setting
     found += check_fees(ledger.charges, owner, s)
     found += check_unmatched(unmatched, s)
     return found
+
+
+def _excess(a: OrderActivity) -> tuple[int, int]:
+    """Money taken beyond the order total, in its currency: (extra charges, overcharge).
+
+    For an order the books do not call paid, every charge is extra.
+    """
+    o = a.order
+    paid = tuple(c for c in a.succeeded if c.currency == o.currency)
+    if not paid:
+        return 0, 0
+    if o.status not in PAID_STATUSES:
+        return sum(c.amount for c in paid), 0
+    main = _main_charge(o, paid)
+    return sum(c.amount for c in paid if c is not main), max(0, main.amount - o.amount)
+
+
+def _unrecorded_refunds(a: OrderActivity) -> int:
+    """Refunded at the processor but not recorded in the books."""
+    return max(0, a.processor_refunded() - a.order.refunded)
 
 
 def _main_charge(o: Order, paid: tuple[Charge, ...]) -> Charge:
