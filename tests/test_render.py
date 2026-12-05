@@ -10,6 +10,7 @@ from recon.config import DEFAULT_SETTINGS as S
 from recon.parse import read_bank_lines, read_events, read_orders
 from recon.reconcile import reconcile
 from recon.render import to_json, to_markdown
+from tests.factories import bank_line, charge, order, refund
 
 
 @pytest.fixture(scope="module")
@@ -152,3 +153,25 @@ def test_markdown_names_every_finding(inputs, markdown):
 
 def test_markdown_groups_findings_of_one_type_under_one_action(markdown):
     assert markdown.count("Processor fee above the contracted rate") == 1
+
+
+def test_a_clean_run_says_so_in_plain_english():
+    """One order refunded in two parts, every payout on the statement: nothing to fix."""
+    orders = [order(status="partially_refunded", refunded=5000)]
+    events = [
+        charge(amount=10000, fee=175, at="2026-03-23 09:00"),
+        refund("e2", "re_1", amount=2000, refunded_total=2000, at="2026-03-24 09:00"),
+        refund("e3", "re_2", amount=3000, refunded_total=5000, at="2026-03-25 09:00"),
+    ]
+    bank = [
+        bank_line("2026-03-25", 9825),
+        bank_line("2026-03-26", -2000, reference="TRF2"),
+        bank_line("2026-03-27", -3000, reference="TRF3"),
+    ]
+    report = reconcile(orders, events, bank, S)
+    assert report.findings == ()
+    md = to_markdown(report, S)
+    assert "**Nothing to fix.**" in md
+    assert "3 of 3 daily payouts reached the bank to the cent." in md
+    assert "1 order received a refund in more than one part." in md
+    assert "Nothing is urgent." in md

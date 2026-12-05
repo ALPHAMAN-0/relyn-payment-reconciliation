@@ -209,3 +209,20 @@ def test_paid_order_without_payment_is_confirmed_by_a_matching_payout():
     (f,) = findings
     assert f.id == "paid_without_payment:ORD-1"
     assert any("matches the bank" in line for line in f.evidence)
+
+
+# --- wording the finance lead reads ----------------------------------------------------------
+
+
+def test_expected_payout_is_explained_in_words():
+    (f,) = payout_findings(match_payouts(_one_day(), [], S), S)
+    assert f.evidence[0] == (
+        "Expected EUR 98.25 on 25 Mar 2026 for EUR activity on 23 Mar 2026 (UTC): "
+        "1 charge for EUR 100.00, minus EUR 1.75 in fees."
+    )
+
+
+def test_a_repeated_bank_line_is_said_to_appear_twice():
+    lines = [bank_line("2026-03-25", 9825), bank_line("2026-03-25", 9825, occurrence=2)]
+    (f,) = payout_findings(match_payouts(_one_day(), lines, S), S)
+    assert "appears twice" in f.evidence[0]

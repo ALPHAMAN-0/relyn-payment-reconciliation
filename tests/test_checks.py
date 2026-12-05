@@ -179,3 +179,19 @@ def test_failed_charge_without_order_moves_no_money():
 def test_refund_and_dispute_without_any_order():
     found = findings([], [refund(pi="pi_x", order_id=None), dispute(pi="pi_x", order_id=None)])
     assert set(found) == {"unmatched_refund:re_1", "unmatched_dispute:dp_1"}
+
+
+# --- wording the finance lead reads ----------------------------------------------------------
+
+
+def test_fee_evidence_names_the_rate_actually_applied():
+    found = findings([order(amount=49900)], [charge(amount=49900, fee=1472)])
+    evidence = found["fee_above_contract:ch_1"].evidence
+    assert any("2.9% + EUR 0.25" in line for line in evidence)
+
+
+def test_order_statuses_are_written_as_words():
+    found = findings([order(status="partially_refunded", refunded=2000)], [charge()])
+    text = " ".join(found["refund_not_at_processor:ORD-1"].evidence)
+    assert "'partially refunded'" in text
+    assert "partially_refunded" not in text
