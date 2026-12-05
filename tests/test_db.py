@@ -4,6 +4,7 @@ These need a database: set DATABASE_URL, or run `make test-all` to run them in D
 Each test gets a throwaway schema (see conftest.py), so they never touch the app's tables.
 """
 
+import json
 from urllib.parse import quote
 
 import psycopg
@@ -95,3 +96,17 @@ def test_recon_run_waits_for_a_run_in_progress(database_url, data_dir, tmp_path,
     with db.connect(database_url) as other, db.exclusive_run(other):
         assert main(["run", "--data", str(data_dir), "--out", str(tmp_path)]) == 1
     assert not (tmp_path / "report.json").exists()
+
+
+def test_a_run_that_fails_stores_nothing(database_url, data_dir, tmp_path, monkeypatch):
+    """A malformed event must not stay in the database and stop every later run."""
+    monkeypatch.setenv("DATABASE_URL", database_url)
+    events = tmp_path / "events.jsonl"
+    bad = {"id": "evt_bad", "type": "charge.refunded", "created": 1774260000, "livemode": True}
+    events.write_text(json.dumps(bad | {"data": {"object": {"id": "ch_1"}}}) + "\n")
+    out = tmp_path / "out"
+    assert main(["run", "--data", str(data_dir), "--events", str(events), "--out", str(out)]) == 1
+    with db.connect(database_url) as connection:
+        assert db.counts(connection) == {"orders": 0, "processor_events": 0, "bank_lines": 0}
+    # Once the export is put right, the next run works.
+    assert main(["run", "--data", str(data_dir), "--out", str(out)]) == 0
