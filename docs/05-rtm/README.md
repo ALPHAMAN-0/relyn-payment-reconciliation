@@ -56,8 +56,9 @@ code clearly implements. They were traced on 2026-12-06 against commit `8bf4c6c`
 - **No automated test:** NFR-07. gitleaks is run by hand before each commit and push; nothing
   in the repository runs it.
 - **Tested only in part:** FR-08: `tests/test_cli.py` covers `recon run`, but no automated test
-  runs the Docker Compose path (`make run`). NFR-09: the tests check that the report has the
-  sections and groupings a finance lead needs; whether it reads well is judged by people.
+  runs the Docker Compose path (`make run`); it was checked by hand on 2026-12-06. NFR-09: the
+  tests check that the report has the sections and groupings a finance lead needs; whether it
+  reads well is judged by people.
 - **Stated but not implemented:** none.
 - **Known limits:** the database only grows, linking is silent when sources disagree, and an
   order's status is not compared with its refunded amount

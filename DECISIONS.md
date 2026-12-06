@@ -46,7 +46,7 @@ The matching itself is linear and would cope.
 
 ## Unfinished
 
-- **`make run` has not been run end to end on my machine.** Docker stopped starting new
-  containers while macOS waited for permission to read the Downloads folder, where the project
-  lives. Every part has run without Compose: 208 tests on the host against a PostgreSQL 17
-  container, `recon run` with and without the database, and the API under uvicorn.
+- **No automated test runs the Docker Compose path.** I ran it by hand on 6 December: the
+  reconcile job wrote the same `REPORT.md` and `report.json` as the committed ones, two more
+  `make report` runs changed nothing, `make test-all` passed all 208 tests inside Docker, and
+  the API returned the 17 discrepancies and the missing USD payout.

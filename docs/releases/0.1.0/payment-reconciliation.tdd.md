@@ -77,8 +77,10 @@ Same run: 96% of statements and branches over `src/recon/` (1,159 statements, 22
 The lowest module is `render.py` at 92%: the missed branches are report layouts the data and
 the fixtures do not produce.
 
-- No automated test runs the Docker Compose path (`make run`). It has not yet been run end to
-  end on the development machine, because macOS kept Docker from reading the folder.
+- No automated test runs the Docker Compose path (`make run`). It was run by hand on
+  2026-12-06: the reconcile job exited 0 and wrote reports identical to the committed ones,
+  two more `make report` runs changed nothing, and `make test-all` passed all 208 tests inside
+  Docker, the PostgreSQL ones included.
 - Whether `REPORT.md` reads well is judged by people. The tests check its sections and
   grouping.
 
