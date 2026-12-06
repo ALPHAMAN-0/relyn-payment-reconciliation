@@ -44,3 +44,6 @@ venv/
 .coverage
 .coverage.*
 htmlcov/
+
+# Private working notes, never committed
+memory.md
